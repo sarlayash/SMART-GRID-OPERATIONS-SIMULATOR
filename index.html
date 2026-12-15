@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Diagnose sensor faults and conserve scan energy in a smart-grid operations game.">
+<title>Grid Dispatch — Smart Grid Simulator</title>
+<style>
+:root{color-scheme:dark;--bg:#081018;--card:#0d1823;--line:#263846;--muted:#9ab0be;--ink:#edf6f8;--mint:#77f0c6;--amber:#ffd287;--red:#ff9aab;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.38}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}p{line-height:1.55;margin:.45rem 0 0;color:var(--muted)}h1,h2,h3{margin:0}header{border-bottom:1px solid var(--line);background:#0b151e}nav,main{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,58px)}nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.1em;font-size:.88rem;font-weight:850}.mark{background:var(--mint);color:#052118;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;font-size:1.4rem}.mono,.eyebrow,.stats strong,.node,.event time{font-family:"Cascadia Code",Consolas,monospace}.eyebrow{font-size:.78rem;letter-spacing:.13em;color:var(--mint);font-weight:650}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:34px 0 23px}h1{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.07em;line-height:1.03;margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap}button,select{border:1px solid var(--line);background:#172735;color:var(--ink);border-radius:8px;padding:9px 13px;font-size:.9rem;font-weight:650}button:hover:not(:disabled){border-color:var(--mint)}.primary{background:var(--mint);color:#06221a;border-color:var(--mint)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}.stat,.panel{border:1px solid var(--line);border-radius:13px;background:var(--card)}.stat{padding:13px 16px}.stat span{color:var(--muted);font-size:.87rem;display:block}.stat strong{display:block;margin-top:4px;font-size:clamp(1.05rem,2vw,1.55rem)}.stat:first-child strong{color:var(--mint)}.layout{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(295px,1fr);gap:16px}.panel{overflow:hidden}.panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}h2{font-size:1.05rem}h3{font-size:1.12rem}.sub{font-size:.8rem;color:var(--muted)}.map{position:relative;height:396px;background:#09151e}.map canvas{position:absolute;inset:0;width:100%;height:100%}.zone{position:absolute;color:#88a4b5;font-size:.72rem;letter-spacing:.14em;pointer-events:none}.node{position:absolute;transform:translate(-50%,-50%);padding:0;display:grid;justify-items:center;gap:3px;background:none;border:0;color:#dbe9ee;font-size:.78rem;min-width:42px}.node b{width:34px;height:34px;display:grid;place-items:center;background:#172c3b;border:1px solid #55758b;border-radius:9px;color:#d3e4ef;font-size:1rem;transition:background .16s}.node:hover b,.node[aria-pressed=true] b{outline:2px solid var(--mint);outline-offset:3px}.node[data-state=surveyed] b{color:var(--amber);border-color:var(--amber)}.node[data-state=filed] b{color:var(--mint);border-color:var(--mint)}.node[data-state=flagged] b{color:var(--red);border-color:var(--red)}.legend{display:flex;flex-wrap:wrap;gap:8px 17px;color:var(--muted);font-size:.82rem;padding:12px 16px;border-top:1px solid var(--line)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--dot)}.body{padding:15px 17px}.badge{color:var(--mint);font-size:.76rem}.side-info{min-height:27px}.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:11px 0}.reading{padding:7px 6px;background:#101f2c;border:1px solid var(--line);border-radius:7px;text-align:center}.reading span{display:block;color:var(--muted);font-size:.74rem}.reading strong{font-size:.9rem}.trace{display:block;width:100%;height:52px;border:1px solid var(--line);background:#09141d;border-radius:7px}.evidence{min-height:43px;font-size:.85rem}.scans{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.scans button{padding:8px 5px}.scans small{display:block;font-weight:400;margin-top:3px}.report{display:flex;gap:7px;margin-top:7px}.report select{flex:1;min-width:0}.report button{white-space:nowrap}.log{margin-top:16px;margin-bottom:28px}.event{display:flex;gap:13px;padding:8px 0;font-size:.86rem;border-bottom:1px solid #20303d}.event:last-child{border:0}.event time{color:var(--mint);white-space:nowrap}.event-list{max-height:150px;overflow:auto}.results{margin-bottom:16px;padding:15px 17px;border:1px solid var(--mint);border-radius:12px;background:#10251f}.results ul{padding-left:23px;margin-bottom:0}dialog{max-width:min(560px,calc(100% - 24px));background:#0f1d29;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px}dialog::backdrop{background:#02070bc9}dialog li{margin:10px 0;line-height:1.45}dialog button{margin-top:12px}.warn{color:var(--amber)}[hidden]{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.map{height:350px}.hero{align-items:start;flex-direction:column}.event-list{max-height:120px}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.map{height:325px}.node b{width:31px;height:31px}.node{font-size:.72rem}.zone{font-size:.6rem}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><button id="help">How to play</button></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">SMART GRID OPERATIONS SIMULATOR</div><h1>Grid Dispatch</h1><p>Diagnose all eight devices and finish the shift with at least 12 energy.</p></div><div class="actions"><button id="restart">Restart shift</button><button id="new" class="primary">New shift</button></div></section>
+<section class="stats" aria-label="Shift statistics">
+<div class="stat"><span>Scan energy</span><strong id="energy"></strong></div>
+<div class="stat"><span>Actions left</span><strong id="turns"></strong></div>
+<div class="stat"><span>Reports filed</span><strong id="count"></strong></div>
+<div class="stat"><span>Best score</span><strong id="best"></strong></div>
+</section>
+<section class="results" id="results" hidden tabindex="-1"></section>
+<div class="layout">
+<section class="panel" aria-labelledby="mapTitle">
+<div class="panel-head"><h2 id="mapTitle">Grid topology</h2><span class="sub mono" id="shift"></span></div>
+<div class="map" id="map"><canvas id="topology" aria-hidden="true"></canvas><span class="zone" style="left:7%;top:7%">NORTH FEEDER</span><span class="zone" style="left:7%;bottom:6%">SOUTH FEEDER</span><span class="zone" style="right:6%;top:7%">EAST SUBSTATION</span></div>
+<div class="legend"><span><i style="--dot:#7899ae"></i>Unscanned</span><span><i style="--dot:var(--amber)"></i>Scanned</span><span><i style="--dot:var(--mint)"></i>Logged healthy</span><span><i style="--dot:var(--red)"></i>Flagged fault</span></div>
+</section>
+<section class="panel" aria-labelledby="inspectorTitle">
+<div class="panel-head"><h2 id="inspectorTitle">Device inspector</h2><span class="badge mono" id="deviceId"></span></div>
+<div class="body"><h3 id="deviceName"></h3><p class="side-info sub" id="deviceStatus"></p>
+<div class="readings"><div class="reading"><span>Packet loss</span><strong id="loss"></strong></div><div class="reading"><span>Jitter</span><strong id="jitter"></strong></div><div class="reading"><span>Checksum errors</span><strong id="crc"></strong></div></div>
+<canvas class="trace" id="trace" role="img" aria-label="Packet arrival timing trace"></canvas>
+<p class="evidence" id="evidence"></p>
+<div class="scans"><button id="eco">Eco scan<small>4 energy · 1 action</small></button><button id="deep">Deep scan<small>12 energy · 2 actions</small></button></div>
+<label class="sub" for="diagnosis">File diagnosis · 1 action</label>
+<div class="report"><select id="diagnosis"><option value="">Choose diagnosis</option><option>Healthy</option><option>Weak link</option><option>Clock drift</option><option>Packet corruption</option></select><button class="primary" id="file">File report</button></div>
+</div></section>
+</div>
+<section class="panel log" aria-labelledby="logTitle"><div class="panel-head"><h2 id="logTitle">Dispatch log</h2><span class="sub mono">SIMULATED TELEMETRY</span></div><div class="body event-list" id="log" role="log"></div></section>
+</main>
+<dialog id="instructions"><h2>Run a dispatch shift</h2><ol><li>Select a device and run an <strong>Eco scan</strong> for a quick sample. A Deep scan captures a longer sample and identifies ambiguous faults.</li><li><strong>Healthy</strong> devices have low loss and jitter with zero checksum errors. <strong>Weak links</strong> drop packets. <strong>Clock drift</strong> drives up jitter. <strong>Packet corruption</strong> produces checksum errors.</li><li>File one diagnosis per device. Reports are final and the shift debrief reveals the actual condition of each device.</li><li>Win with at least <strong>7 correct reports</strong> out of 8 and <strong>12 energy</strong> left. You have 72 energy and 23 actions. Energy left and unused actions improve your score.</li></ol><p>The dispatch format was inspired by <a style="color:var(--mint)" href="https://sarlayash.github.io/Railway-Dispatch-Simulator-Powered-by-Kapil/" target="_blank" rel="noopener noreferrer">Rail Command India</a>.</p><form method="dialog"><button class="primary">Back to dispatch</button></form></dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const devices = [
+  ["SN-01","North voltage sensor",17,27],["SN-02","Feeder current sensor",40,23],
+  ["RL-03","Protection relay",65,31],["MT-04","East smart meter",84,43],
+  ["SN-05","Transformer sensor",19,64],["GW-06","Field gateway",44,51],
+  ["MT-07","South smart meter",62,75],["RL-08","Sectionalizer relay",83,71]
+];
+const routes = [[0,1],[0,4],[1,2],[1,5],[2,3],[2,5],[3,7],[4,5],[5,6],[6,7]];
+const profiles = {
+  Healthy:[1,3,0], "Weak link":[17,6,0], "Clock drift":[3,37,0], "Packet corruption":[4,7,6]
+};
+const mixed = [7,14,0];
+let shift=1, plan, nodes, selected, energy, turns, ended, best=0;
+try { best=Number(localStorage.getItem("grid-dispatch-best")) || 0; } catch {}
+function shuffled(values) {
+  const out=values.slice();
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+  return out;
+}
+function makePlan(){
+  if (shift===1) return [
+    ["Healthy",false],["Weak link",false],["Clock drift",false],["Packet corruption",false],
+    ["Healthy",false],["Clock drift",true],["Weak link",true],["Healthy",false]
+  ];
+  const types=shuffled(["Healthy","Healthy","Healthy","Weak link","Weak link","Clock drift","Clock drift","Packet corruption"]);
+  const uncertain=new Set(shuffled(types.map((_,i)=>i)).slice(0,shift%3===0?3:2));
+  return types.map((type,i)=>[type,uncertain.has(i)]);
+}
+function log(message){
+  const row=document.createElement("div");
+  row.className="event";
+  const time=document.createElement("time");
+  time.textContent="ACT "+String(23-turns).padStart(2,"0");
+  const copy=document.createElement("span");copy.textContent=message;
+  row.append(time,copy);$("log").prepend(row);
+}
+function start(newShift){
+  if(newShift){shift++;plan=makePlan();}
+  nodes=plan.map(([type,uncertain])=>({type,uncertain,scan:null,report:null}));
+  selected=0;energy=72;turns=23;ended=false;
+  $("results").hidden=true;$("log").replaceChildren();$("diagnosis").value="";
+  log("Shift opened. Select a device to begin collecting evidence.");
+  render();
+}
+function canScan(kind){
+  const node=nodes[selected];
+  const deep=kind==="deep";
+  return !ended && !node.report && (deep?node.scan!=="deep":!node.scan) && energy>=(deep?12:4) && turns>=(deep?2:1);
+}
+function scan(kind){
+  if(!canScan(kind))return;
+  const deep=kind==="deep";
+  energy-=deep?12:4;turns-=deep?2:1;nodes[selected].scan=kind;
+  log(devices[selected][0]+" · "+(deep?"Deep scan captured a full sample.":"Eco scan captured a quick sample."));
+  settle();
+}
+function fileReport(){
+  const node=nodes[selected], choice=$("diagnosis").value;
+  if(ended||!node.scan||node.report||!choice||turns<1)return;
+  node.report=choice;turns--;
+  log(devices[selected][0]+" · Filed "+choice.toLowerCase()+".");
+  $("diagnosis").value="";settle();
+}
+function settle(){
+  const allFiled=nodes.every(node=>node.report);
+  const scannedPending=nodes.some(node=>node.scan&&!node.report);
+  if(allFiled||turns===0||(!scannedPending&&(energy<4||turns<2)))finish();
+  render();
+}
+function finish(){
+  ended=true;
+  const correct=nodes.filter(n=>n.type===n.report).length;
+  const score=correct*100+energy*2+turns*3;
+  const won=nodes.every(n=>n.report)&&correct>=7&&energy>=12;
+  best=Math.max(best,score);
+  try{localStorage.setItem("grid-dispatch-best",String(best));}catch{}
+  const result=$("results");
+  const title=document.createElement("h2");title.textContent=won?"Shift cleared":"Shift incomplete";
+  const desc=document.createElement("p");desc.textContent=correct+"/8 correct · "+energy+" energy remaining · "+score+" points";
+  const list=document.createElement("ul");
+  nodes.forEach((node,i)=>{
+    const item=document.createElement("li");
+    item.textContent=devices[i][0]+" · "+node.type+" · "+(node.report===node.type?"Correct":node.report?"Filed "+node.report.toLowerCase():"No report");
+    list.append(item);
+  });
+  result.replaceChildren(title,desc,list);result.hidden=false;
+  log(won?"All shift targets met.":"Shift closed. Review the debrief for each device.");result.focus();
+}
+const buttons=devices.map(([id,name,x,y],i)=>{
+  const button=document.createElement("button");button.className="node";
+  button.style.left=x+"%";button.style.top=y+"%";
+  const icon=document.createElement("b");icon.textContent=id.startsWith("GW")?"◆":id.startsWith("RL")?"ϟ":"∿";icon.setAttribute("aria-hidden","true");
+  const label=document.createElement("span");label.textContent=id;
+  button.append(icon,label);
+  button.onclick=()=>{selected=i;$("diagnosis").value="";render();};
+  $("map").append(button);return button;
+});
+function context(id){
+  const canvas=$(id), {width,height}=canvas.getBoundingClientRect(), scale=devicePixelRatio||1;
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  const ctx=canvas.getContext("2d");ctx.scale(scale,scale);return [ctx,width,height];
+}
+function drawMap(){
+  const [ctx,w,h]=context("topology");
+  const glow=ctx.createRadialGradient(w*.45,h*.5,8,w*.45,h*.5,w*.69);
+  glow.addColorStop(0,"#11283a");glow.addColorStop(1,"#09141d");ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#294457";
+  for(let x=12;x<w;x+=19)for(let y=12;y<h;y+=19)ctx.fillRect(x,y,1,1);
+  for(const [a,b] of routes){
+    const [, ,ax,ay]=devices[a], [, ,bx,by]=devices[b];
+    const x1=ax*w/100, x2=bx*w/100, y1=ay*h/100, y2=by*h/100;
+    const active=a===selected||b===selected;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo((x1+x2)/2,y1);
+    ctx.lineTo((x1+x2)/2,y2);ctx.lineTo(x2,y2);
+    ctx.strokeStyle=active?"#4c9f8c":"#345569";ctx.lineWidth=active?2:1.4;ctx.stroke();
+  }
+}
+function drawTrace(data){
+  const [ctx,w,h]=context("trace");
+  ctx.strokeStyle="#223849";ctx.lineWidth=1;
+  for(let x=10;x<w;x+=16){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=9;y<h;y+=11){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  if(!data)return;
+  ctx.strokeStyle="#77f0c6";ctx.lineWidth=1.65;ctx.beginPath();
+  for(let i=0;i<96;i++){
+    const x=6+i*(w-12)/95;
+    const amp=3+Math.min(data[1],38)*.33;
+    const loss=data[0]>12 && i%33>20 && i%33<28;
+    const y=h/2+(loss?0:Math.sin(i*1.17)*amp*.46+Math.sin(i*.38)*amp)+(data[2]>0&&i%21===12?13:0);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+function syncReport(){
+  const node=nodes[selected];
+  $("file").disabled=ended||!node.scan||!!node.report||turns<1||!$("diagnosis").value;
+}
+function render(){
+  $("energy").textContent=energy+" / 72";$("energy").classList.toggle("warn",energy<12);
+  $("turns").textContent=turns+" / 23";$("count").textContent=nodes.filter(n=>n.report).length+" / 8";
+  $("best").textContent=best||"—";$("shift").textContent="SHIFT "+String(shift).padStart(2,"0");
+  buttons.forEach((button,i)=>{
+    const node=nodes[i], state=node.report?(node.report==="Healthy"?"filed":"flagged"):node.scan?"surveyed":"new";
+    button.dataset.state=state;
+    button.setAttribute("aria-pressed",String(i===selected));
+    button.setAttribute("aria-label",devices[i][0]+" "+devices[i][1]+", "+(node.report?"filed "+node.report:node.scan?"scanned":"unscanned"));
+  });
+  const node=nodes[selected], [id,name]=devices[selected];
+  $("deviceId").textContent=id;$("deviceName").textContent=name;
+  $("deviceStatus").textContent=node.report?"Report filed · "+node.report:node.scan==="deep"?"Deep scan complete":node.scan?"Eco scan complete":"Awaiting first scan";
+  const data=node.scan?(node.scan==="eco"&&node.uncertain?mixed:profiles[node.type]):null;
+  $("loss").textContent=data?data[0]+"%":"—";$("jitter").textContent=data?data[1]+" ms":"—";$("crc").textContent=data?data[2]:"—";
+  $("evidence").textContent=node.scan==="deep"?"Extended sample indicates "+node.type.toLowerCase()+".":node.scan==="eco"&&node.uncertain?"Inconclusive sample. A deep scan can distinguish the fault.":node.scan?"Use the readings to choose a diagnosis.":"Run an Eco scan to sample this device.";
+  $("eco").disabled=!canScan("eco");$("deep").disabled=!canScan("deep");
+  $("diagnosis").disabled=ended||!node.scan||!!node.report;
+  if(node.report)$("diagnosis").value=node.report;
+  syncReport();drawMap();drawTrace(data);
+}
+$("eco").onclick=()=>scan("eco");$("deep").onclick=()=>scan("deep");$("file").onclick=fileReport;
+$("diagnosis").onchange=syncReport;$("help").onclick=()=>$("instructions").showModal();
+$("restart").onclick=()=>start(false);$("new").onclick=()=>start(true);
+plan=makePlan();start(false);
+new ResizeObserver(()=>render()).observe($("map"));
+</script>
+</body>
+</html>
+
