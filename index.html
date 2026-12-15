@@ -18,11 +18,26 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 @media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.map{height:323px}.node b{width:32px;height:32px}.node{font-size:.71rem}.zone{font-size:.61rem}.header-links{gap:9px}.header-links a{display:none}.stat{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+.course-bar{margin:0 0 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 13px;background:#e9eddb;border:1px solid #b8c5ab;border-radius:8px;flex-wrap:wrap}.course-title{display:grid;gap:2px}.course-title strong{font-size:1rem}.course-title span{font-size:.84rem;color:#3c5545}.course-actions,.dialog-actions{display:flex;gap:7px;flex-wrap:wrap}.course-actions button{padding:7px 10px}.lesson-brief{margin-top:7px!important;color:#cbdcc6!important}.lesson-brief strong{color:#d9fc68}.mode-mobile .layout{grid-template-columns:minmax(0,1fr);max-width:780px;margin-inline:auto}.mode-mobile .map{height:clamp(285px,50vw,395px)}.mode-mobile .hero h1{font-size:clamp(3rem,10vw,5.2rem)}
+.course-dialog{width:min(650px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(16px,4vw,26px)}.course-dialog h2{font-size:clamp(1.4rem,4vw,1.85rem);letter-spacing:-.035em}.course-dialog button{margin-top:0}.course-dialog .dialog-actions{margin-top:16px}.qr-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:15px}.qr-layout .dialog-actions{margin-top:10px}.qr-picture{display:block;background:white;width:145px;height:145px;border:1px solid #abb9a4;border-radius:8px}.qr-only{display:grid;justify-items:center;text-align:center;gap:10px;margin-top:12px}.qr-only .qr-picture{width:min(250px,100%);height:auto;aspect-ratio:1}.qr-only a{overflow-wrap:anywhere}.mode-choice{display:grid;gap:3px;text-align:left;min-width:116px}.mode-choice small{font-weight:500}.demo-banner{position:sticky;top:8px;z-index:5;align-items:center;display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;background:#d9fc68;border-radius:8px;padding:9px 11px;color:#18270b}.demo-banner button{background:#f0ffbe;flex-shrink:0}
+.course-dialog label{display:block;margin:12px 0 6px;font-weight:650}.course-dialog input[type=text]{width:100%;padding:11px;font:inherit;background:white;color:#18251b;border:1px solid #a3b19b;border-radius:6px}.course-dialog input:focus-visible{outline:2px solid #247cdb;outline-offset:2px}.quiz-progress{font: .84rem var(--mono);color:#375e46;margin:8px 0}.quiz-field{border:0;padding:0;margin:12px 0 0;min-width:0}.quiz-field legend{font-weight:700;font-size:1.08rem;line-height:1.4;padding:0;margin-bottom:6px}.quiz-field label{display:flex;gap:9px;align-items:start;background:#fff;border:1px solid #bfcabc;border-radius:7px;padding:9px 11px;margin:7px 0;font-weight:500}.quiz-field label:has(input:checked){background:#e7f4c7;border-color:#668d39}.quiz-field input{accent-color:#38652d;flex-shrink:0}.quiz-score{font-size:1.18rem;font-weight:750;color:#254d33}.course-dialog ol{padding-left:23px}.credential-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:8px;margin-top:13px}.credential-grid button{text-align:left;background:#e5ecd9}.course-lock{font-size:.88rem;margin-top:9px}.header-links{flex-wrap:wrap;justify-content:end}
+@media(max-width:510px){.qr-layout{grid-template-columns:1fr}.qr-layout .qr-picture{justify-self:center}.header-links button{padding:6px 7px;font-size:.75rem}.brand{gap:6px;font-size:.68rem;letter-spacing:.06em}.course-bar{align-items:start}.course-actions button{font-size:.83rem}}
+</style>
+
 </head>
 <body>
-<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="help">How to play</button></div></nav></header>
+<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
 <main>
-<section class="hero"><div><div class="eyebrow">SMART GRID OPERATIONS SIMULATOR</div><h1>Grid <span>Dispatch</span></h1><p>File eight reports, get at least seven right, and keep 12 energy in reserve.</p></div><div class="actions"><button id="restart">Restart shift</button><button id="new" class="primary">New shift</button></div></section>
+<div id="demoBanner" class="demo-banner" hidden><span id="demoStatus" role="status"></span><button id="skipDemo">Skip demo</button></div>
+<section id="courseBar" class="course-bar" aria-label="Learning progress" hidden>
+  <div class="course-title"><strong id="courseTitle"></strong><span id="courseProgress"></span></div>
+  <div class="course-actions"><button id="coursePrimary" class="primary" hidden></button><button id="rewards" hidden>Credentials</button></div>
+</section>
+
+<div id="gameConsole">
+<section class="hero"><div><div class="eyebrow">SMART GRID OPERATIONS SIMULATOR</div><h1>Grid <span>Dispatch</span></h1><p id="objective">File eight reports, get at least seven right, and keep 12 energy in reserve.</p><p id="caseBrief" class="lesson-brief" hidden><strong>Test case</strong> · <span id="caseInstructions"></span></p></div><div class="actions"><button id="restart">Restart shift</button><button id="new" class="primary">New shift</button></div></section>
 <section class="stats" aria-label="Shift statistics">
 <div class="stat"><span>Scan energy</span><strong id="energy"></strong><progress id="battery" aria-label="Scan battery" max="72" value="72"></progress></div>
 <div class="stat"><span>Actions left</span><strong id="turns"></strong></div>
@@ -47,8 +62,34 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 <div class="report"><select id="diagnosis"><option value="">Choose diagnosis</option><option>Healthy</option><option>Weak link</option><option>Clock drift</option><option>Packet corruption</option></select><button class="primary" id="file">File report</button></div><button id="next" class="next" hidden>Next unreported device</button>
 </div></section>
 <section class="panel log" aria-labelledby="logTitle"><div class="panel-head"><h2 id="logTitle">Dispatch log</h2><span class="sub mono">SIMULATED TELEMETRY</span></div><div class="body event-list" id="log" role="log"></div></section></div></div>
-</main>
-<dialog id="instructions"><h2>Run a dispatch shift</h2><ol><li>Select a device and run an <strong>Eco scan</strong> for a quick sample. A Deep scan captures a longer sample and identifies ambiguous faults.</li><li><strong>Healthy</strong> devices have low loss and jitter with zero checksum errors. <strong>Weak links</strong> drop packets. <strong>Clock drift</strong> drives up jitter. <strong>Packet corruption</strong> produces checksum errors.</li><li>File one diagnosis per device. Reports are final and the shift debrief reveals the actual condition of each device.</li><li>Win with at least <strong>7 correct reports</strong> out of 8 and <strong>12 energy</strong> left. You have 72 energy and 23 actions. Energy left and unused actions improve your score.</li></ol><p>The dispatch format was inspired by <a style="color:var(--mint)" href="https://sarlayash.github.io/Railway-Dispatch-Simulator-Powered-by-Kapil/" target="_blank" rel="noopener noreferrer">Rail Command India</a>.</p><form method="dialog"><button class="primary">Back to dispatch</button></form></dialog>
+</div></main>
+<dialog id="instructions"><h2>Run a dispatch shift</h2><ol><li>Select a device and run an <strong>Eco scan</strong> for a quick sample. A Deep scan captures a longer sample and identifies ambiguous faults.</li><li><strong>Healthy</strong> devices have low loss and jitter with zero checksum errors. <strong>Weak links</strong> drop packets. <strong>Clock drift</strong> drives up jitter. <strong>Packet corruption</strong> produces checksum errors.</li><li>File one diagnosis per device. Reports are final and the shift debrief reveals the actual condition of each device. Each training case has its own additional checks.</li><li>File <strong>eight reports</strong>, get at least <strong>seven correct</strong>, and meet the reserve shown in your test case. You have 72 energy and 23 actions. Energy left and unused actions improve your score.</li></ol><p>The dispatch format was inspired by <a style="color:var(--mint)" href="https://sarlayash.github.io/Railway-Dispatch-Simulator-Powered-by-Kapil/" target="_blank" rel="noopener noreferrer">Rail Command India</a>.</p><form method="dialog"><button class="primary">Back to dispatch</button></form></dialog>
+
+<dialog id="setup" class="course-dialog" aria-labelledby="setupTitle">
+  <h2 id="setupTitle">Choose your device</h2>
+  <div class="qr-layout"><div><p id="modeHint">Choose a console layout. A short demo will show how to scan and file a report.</p>
+  <div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
+  <figure style="margin:0;text-align:center"><canvas class="qr-picture" id="setupQr" role="img" aria-label="QR code for the mobile game"></canvas><figcaption class="sub">Scan to play on a phone</figcaption></figure></div>
+</dialog>
+<dialog id="share" class="course-dialog" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Play on your phone</h2>
+  <div class="qr-only"><canvas class="qr-picture" id="shareQr" role="img" aria-label="QR code for the mobile game"></canvas>
+  <p>Scan with your phone camera or open the mobile link.</p><a id="mobileLink" href="">Open mobile game</a></div>
+  <form method="dialog" class="dialog-actions"><button>Close</button></form>
+</dialog>
+<dialog id="enroll" class="course-dialog" aria-labelledby="enrollTitle">
+  <h2 id="enrollTitle">Start your training</h2><p>Your name will appear on your badges and certificate. Your progress is saved in this browser.</p>
+  <form id="enrollForm"><label for="learner">Learner name</label><input id="learner" type="text" autocomplete="name" maxlength="48" required>
+  <div class="dialog-actions"><button class="primary" type="submit">Begin Level 1</button></div></form>
+</dialog>
+<dialog id="assessment" class="course-dialog" aria-labelledby="quizTitle">
+  <h2 id="quizTitle"></h2><p id="quizHint"></p><div id="quizBody"></div>
+  <div class="dialog-actions"><button id="quizBack">Previous</button><button class="primary" id="quizNext"></button><button id="quizClose">Back to console</button></div>
+</dialog>
+<dialog id="awardDialog" class="course-dialog" aria-labelledby="awardTitle">
+  <h2 id="awardTitle">Training credentials</h2><p id="awardStatus"></p><div id="awardButtons" class="credential-grid"></div>
+  <form method="dialog" class="dialog-actions"><button>Back to console</button></form>
+</dialog>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -139,7 +180,7 @@ function finish(){
     list.append(item);
   });
   result.replaceChildren(title,desc,list);result.hidden=false;
-  log(won?"All shift targets met.":"Shift closed. Review the debrief for each device.");result.focus();
+  if(!window.courseFinish?.())log(won?"All shift targets met.":"Shift closed. Review the debrief for each device.");result.focus();
 }
 const buttons=devices.map(([id,name,x,y],i)=>{
   const button=document.createElement("button");button.className="node";
@@ -149,7 +190,7 @@ const buttons=devices.map(([id,name,x,y],i)=>{
   button.append(icon,label);
   button.onclick=()=>{
     selectDevice(i);
-    if(matchMedia("(max-width: 800px)").matches)$("deviceName").focus();
+    if(document.body.classList.contains("mode-mobile")||matchMedia("(max-width: 800px)").matches)$("deviceName").focus();
   };
   $("map").append(button);return button;
 });
@@ -214,7 +255,7 @@ function render(){
   $("energy").textContent=energy+" / 72";$("energy").classList.toggle("warn",energy<12);
   $("battery").value=energy;
   $("turns").textContent=turns+" / 23";$("count").textContent=nodes.filter(n=>n.report).length+" / 8";
-  $("best").textContent=best||"—";$("shift").textContent="SHIFT "+String(shift).padStart(2,"0");
+  $("best").textContent=best||"—";$("shift").textContent=window.courseShift?.()||"SHIFT "+String(shift).padStart(2,"0");
   buttons.forEach((button,i)=>{
     const node=nodes[i], state=node.report?(node.report==="Healthy"?"filed":"flagged"):node.scan?"surveyed":"new";
     button.dataset.state=state;
@@ -226,7 +267,7 @@ function render(){
   $("deviceStatus").textContent=node.report?"Report filed · "+node.report:node.scan==="deep"?"Deep scan complete":node.scan?"Eco scan complete":"Awaiting first scan";
   const data=node.scan?(node.scan==="eco"&&node.uncertain?mixed:profiles[node.type]):null;
   $("loss").textContent=data?data[0]+"%":"—";$("jitter").textContent=data?data[1]+" ms":"—";$("crc").textContent=data?data[2]:"—";
-  $("evidence").textContent=node.scan==="deep"?"Extended sample indicates "+node.type.toLowerCase()+".":node.scan==="eco"&&node.uncertain?"Inconclusive sample. A deep scan can distinguish the fault.":node.scan?"Use the readings to choose a diagnosis.":"Run an Eco scan to sample this device.";
+  $("evidence").textContent=node.scan==="deep"?"Extended sample indicates "+node.type.toLowerCase()+".":node.scan==="eco"&&node.uncertain?"Inconclusive sample. A Deep scan can clarify the condition.":node.scan?"Use the readings to choose a diagnosis.":"Run an Eco scan to sample this device.";
   $("eco").disabled=!canScan("eco");$("deep").disabled=!canScan("deep");
   $("diagnosis").disabled=ended||!node.scan||!!node.report;
   if(node.report)$("diagnosis").value=node.report;
@@ -246,6 +287,376 @@ $("diagnosis").onchange=syncReport;$("help").onclick=()=>$("instructions").showM
 $("restart").onclick=()=>start(false);$("new").onclick=()=>start(true);
 plan=makePlan();start(false);
 new ResizeObserver(()=>render()).observe($("map"));
+</script>
+<script>
+"use strict";
+const QR_SIZE=37;
+const QR_BITS="1111111010110110000110100101001111111100000100100001110101110110010100000110111010111111010101111101000010111011011101001101010101001110111101011101101110100110110000101010111000101110110000010110101001110011001001010000011111111010101010101010101010101111111000000000110100001001011000000000000010100011001001110101100110111001001011101100111010100000011011100100101011000100111111000100001111011111100110111101101111011000011101010001110010001100101111101011110000001011101001101000100010110110010101001110110110101010100110011100111111101100010100011010000110110100110001100001010010111010010110110000101111110001001000101001101001101110011101010010101101001001110010001110011000101100010001011010101100110011011101110000010100001011100001110110110110000101001100010011011101110000011111100110011011101111000000010010100010000100010111100100000110101101001011000111100001000100101110010010111111110010010110001001101100011011010010010001001001101100011000110111110111011011110110100110011110000010000010101110000001110101010101001000110110100001101111001101100011111111000000000111001101000111111001000100101111111011110111011101011100101010001100000100101100010101000101110001001010111010001111101110100110011111100011011101001111110101000011100010011100101110101010010011010011011001011100110000010010101111000101110100100110001111111010001010101111000000101100101";
+const QUESTION_BANK=[
+[
+["Which reading measures frames that never arrive?","Packet loss","Jitter","Checksum errors","Signal trace width"],
+["Which reading measures variation in packet arrival timing?","Jitter","Packet loss","Energy reserve","Checksum errors"],
+["A frame arrives with a mismatched checksum. What does that suggest?","Packet corruption","Clock drift alone","A healthy link","A charged battery"],
+["You observe 17% loss, 6 ms jitter, and zero checksum errors. Which diagnosis fits best?","Weak link","Packet corruption","Clock drift","Healthy"],
+["You observe 3% loss, 37 ms jitter, and zero checksum errors. Which diagnosis fits best?","Clock drift","Weak link","Packet corruption","Healthy"],
+["You observe 1% loss, 3 ms jitter, and zero checksum errors. Which diagnosis fits best?","Healthy","Weak link","Clock drift","Packet corruption"],
+["What does the waveform in the inspector represent?","Packet arrival timing","Battery voltage across the entire grid","Device temperature","The number of reports filed"],
+["What should you do before filing a diagnosis?","Collect scan evidence","Wait for the debrief","Restart the shift","Select a neighboring device"],
+["A checksum error can occur even when a packet reaches its destination. Why?","The payload may have changed during transmission","Arrival guarantees payload integrity","Jitter repairs corrupted packets","Checksums measure battery level"],
+["When two readings point to different faults, what is the best next step if energy permits?","Capture a deeper sample","Assume the device is healthy","File the first diagnosis you see","Ignore both readings"]
+],
+[
+["How much energy does an Eco scan use?","4","8","12","16"],
+["How much energy does a Deep scan use?","12","4","8","16"],
+["How many actions does a Deep scan use?","2","1","3","4"],
+["Eco-scan eight devices once. How much energy does that cost?","32","24","48","72"],
+["What is the energy cost of Eco followed by Deep on the same device?","16","12","8","20"],
+["An Eco scan gives clear evidence of a healthy device. What saves the most energy?","File Healthy using the Eco evidence","Run Deep and file Healthy","Restart and run Deep","Scan a different device before filing"],
+["A success check requires 12 energy left. With 20 remaining, what happens if you run Deep?","You fall 4 below the reserve","You finish exactly on reserve","You keep 12 energy","You gain 4 energy"],
+["If you run Deep first on a device, how much energy do you save versus Eco followed by Deep?","4","2","8","12"],
+["You have 9 actions left. Four Eco scans and four reports are needed. How many actions remain afterward?","1","0","2","5"],
+["What is the most efficient general strategy?","Use the cheapest scan that provides enough evidence","Run Deep on every device","File diagnoses before scanning","Spend all energy for a higher score"]
+],
+[
+["Three devices require Deep and five need only Eco. What is the minimum scan energy with no repeat scans?","56","68","48","60"],
+["Starting with 72 energy, how much reserve remains after three Deep and five Eco scans?","16","12","24","20"],
+["Why use Deep first on a device that the scenario identifies as requiring an extended sample?","It avoids spending energy on an inconclusive Eco scan","It reduces Deep's cost to 4","It turns two actions into zero","It increases the starting reserve"],
+["You have all eight reports and 7 are correct. You have 15 energy left in a case requiring 16. What happens?","The reserve requirement is missed","The case passes","One extra XP makes it pass","The report accuracy requirement is missed"],
+["Three Deep scans, five Eco scans, and eight reports use how many actions?","19","16","23","11"],
+["Which information lets you distinguish an inconclusive Eco result from a confirmed diagnosis?","An extended sample or other reliable evidence","The color of the selected map marker alone","The device ID alone","The current XP total"],
+["Which action can conserve energy without sacrificing accuracy in the mixed-fault case?","Use Deep on known ambiguous devices and Eco on clear devices","Use Deep on every device","Skip all scans","Leave all ambiguous devices unreported"],
+["If the log says a diagnosis was filed, what does that establish?","The report was submitted","The diagnosis is definitely correct","The device was repaired","The battery is full"],
+["Why compare each report with the actual condition in the debrief?","To see where the evidence was misinterpreted","To reset the clock drift","To recover scan energy","To change the completed report"],
+["What makes an efficient shift successful?","Accurate coverage plus enough energy reserve","High reserve with no reports","A Deep scan on every device","Filing reports as quickly as possible regardless of accuracy"]
+],
+[
+["Two sensors both show 2% packet loss. One has 34 ms jitter and no checksum errors. Which issue should you investigate there?","Clock drift","Packet corruption","Weak link only","Battery depletion"],
+["Packets arrive on time but several fail the checksum. Which fault best describes the evidence?","Packet corruption","Clock drift","Healthy link","Packet loss only"],
+["Many packets go missing, but the packets that arrive are intact and have low jitter. What is the best initial diagnosis?","Weak link","Clock drift","Packet corruption","Healthy"],
+["What would most strongly support a healthy diagnosis in this simulator?","Low loss, low jitter, and zero checksum errors","High jitter with zero loss","High loss with low jitter","Any nonzero checksum count"],
+["What distinguishes loss from corruption?","A lost packet never arrives; a corrupted packet can arrive altered","Loss and corruption both measure clock offset","Only lost packets have payloads","A corrupted packet always arrives late"],
+["A brief sample is inconclusive. Why can a longer sample help?","It provides more observations to distinguish fault patterns","It guarantees the fault disappears","It replenishes energy","It changes the device's assigned condition"],
+["You must scan three known ambiguous devices using Deep and four remaining devices using Eco. What scan energy is required?","52","48","44","64"],
+["With 72 energy, four Deep scans and four Eco scans leave how much?","8","12","16","20"],
+["You have 24 energy. Two devices remain, both suitable for Eco, and you need a 12 energy reserve. What is left after scanning them?","16","12","8","20"],
+["Two Eco scans, one Deep scan and three reports use how many actions?","7","5","6","8"],
+["You have 13 energy. Which single scan preserves at least 9?","Eco","Deep","Both","Neither"],
+["If you already spent 4 energy on Eco and now spend 12 on Deep, how much have you spent in total?","16","8","12","20"],
+["The remaining action budget is 1. One device already has usable scan evidence. Which step can you complete?","File its diagnosis","Run Deep and file","Run Eco and file a different device","Run two Eco scans"],
+["If an Eco scan already supports a clear diagnosis, what is the effect of a redundant Deep scan on your reserve?","It decreases by 12","It increases by 12","It stays the same","It decreases by 4"],
+["How many Deep scans can you run from a full 72 energy battery before no energy remains?","6","4","8","12"],
+["You have 28 energy and need to retain 16. Which scan plan fits exactly?","One Deep scan","One Eco scan","Two Deep scans","One Eco and one Deep"],
+["Six devices have reports and the final two have reliable scans. What is the immediate priority?","File both remaining reports","Run Deep on both","Restart the level","Stop because most reports are filed"],
+["Why does the map highlight connected devices when you select a node?","To show how the selected device connects to the grid","To reveal the true diagnoses of all neighbors","To indicate that all neighbors are faulty","To grant extra scan energy"],
+["You have 8 filed reports, 6 correct, and enough reserve. What should you work on for the next attempt?","Improve diagnostic accuracy","Lower your reserve","File fewer reports","Use more energy regardless of evidence"],
+["Which trade-off does the scanner teach?","Diagnostic confidence versus energy and action cost","Display brightness versus screen size","Report order versus device naming","Best score versus player name"],
+["To pass a case requiring at least 7 correct out of 8, how many wrong reports are allowed at most?","1","0","2","3"],
+["Two devices give the same ambiguous Eco readings. What can you conclude from Eco alone?","They need more evidence to distinguish their faults","Their actual faults must match","Both are definitely healthy","Both have packet corruption"],
+["You want to understand why you failed a shift. Where should you look first?","The debrief and per-device results","The QR code","The device-mode selector","The learner name form"],
+["A targeted case requires confirmation with a Deep scan. Which outcome proves that requirement was met?","The required device has a Deep scan and the correct filed diagnosis","The device was selected on the map","A neighboring device has a correct report","The battery still has at least 12 energy"],
+["What does a 90% minimum require on a 25-question assessment?","At least 23 correct","At least 22 correct","At least 21 correct","Exactly 25 correct"]
+]
+];
+
+const MOBILE_URL="https://sarlayash.github.io/SMART-GRID-OPERATIONS-SIMULATOR/?mode=mobile";
+const COURSE_KEY="grid-dispatch-training-v1";
+const cases=[
+  {
+    title:"Signal integrity", badge:"Signal Analyst", reserve:12,
+    brief:"Validate SN-02, RL-03 and MT-04. Use their readings to tell a weak link, clock drift and corruption apart.",
+    plan:[["Healthy",false],["Weak link",false],["Clock drift",false],["Packet corruption",false],["Healthy",false],["Healthy",false],["Weak link",false],["Healthy",false]],
+    check:()=>[1,2,3].every(i=>nodes[i].report===nodes[i].type),
+    requirement:"Correctly diagnose SN-02, RL-03 and MT-04."
+  },
+  {
+    title:"Energy-efficient scanning", badge:"Energy Strategist", reserve:12,
+    brief:"Confirm GW-06 and MT-07 with Deep scans. Use Eco where the sample is clear and leave at least 12 energy.",
+    plan:[["Healthy",false],["Weak link",false],["Healthy",false],["Packet corruption",false],["Healthy",false],["Clock drift",true],["Weak link",true],["Healthy",false]],
+    check:()=>[5,6].every(i=>nodes[i].scan==="deep"&&nodes[i].report===nodes[i].type),
+    requirement:"Deep-scan and correctly diagnose GW-06 and MT-07."
+  },
+  {
+    title:"Mixed-fault dispatch", badge:"Grid Specialist", reserve:16,
+    brief:"Run Deep first on SN-02, GW-06 and RL-08. The other devices can be diagnosed with Eco. Leave at least 16 energy.",
+    plan:[["Healthy",false],["Clock drift",true],["Weak link",false],["Packet corruption",false],["Healthy",false],["Packet corruption",true],["Healthy",false],["Weak link",true]],
+    check:()=>[1,5,7].every(i=>nodes[i].scan==="deep"&&nodes[i].report===nodes[i].type),
+    requirement:"Deep-scan and correctly diagnose SN-02, GW-06 and RL-08."
+  }
+];
+const emptyProfile=()=>({name:"",mode:"",level:0,cases:[false,false,false],quizzes:[null,null,null],final:null});
+let learner=emptyProfile();
+try{
+  const saved=JSON.parse(localStorage.getItem(COURSE_KEY)||"null");
+  if(saved && typeof saved.name==="string" && Array.isArray(saved.cases) && Array.isArray(saved.quizzes)){
+    learner={...learner,...saved,level:Math.max(0,Math.min(2,Number(saved.level)||0))};
+  }
+}catch{}
+const saveLearner=()=>{try{localStorage.setItem(COURSE_KEY,JSON.stringify(learner));}catch{}};
+const earnedXP=()=>100*learner.cases.filter(Boolean).length+100*learner.quizzes.filter(x=>x>=8).length+(learner.final>=23?250:0);
+const endUnlocked=()=>learner.quizzes.every(x=>x>=8);
+let demoActive=false,demoTimer=0,quiz=null;
+function setMode(mode){
+  learner.mode=mode;
+  document.body.classList.toggle("mode-mobile",mode==="mobile");
+  $("pickMobile").classList.toggle("primary",mode==="mobile");
+  $("pickLaptop").classList.toggle("primary",mode==="laptop");
+  saveLearner();
+}
+function planLevel(){
+  shift=learner.level+1;
+  plan=cases[learner.level].plan;
+  start(false);
+  $("shift").textContent="LEVEL "+shift+" / 3";
+}
+window.courseShift=()=>learner.name?"LEVEL "+(learner.level+1)+" / 3":"";
+function showCourse(){
+  if(!learner.name)return;
+  const index=learner.level, scenario=cases[index];
+  $("courseBar").hidden=false;
+  $("courseTitle").textContent="Level "+(index+1)+" of 3 · "+scenario.title;
+  $("courseProgress").textContent=learner.name+" · "+earnedXP()+" XP · "+learner.quizzes.filter(x=>x>=8).length+"/3 level badges earned";
+  $("caseBrief").hidden=false;
+  $("caseInstructions").textContent=scenario.brief;
+  $("objective").textContent="File 8 reports, get at least 7 right, and keep "+scenario.reserve+" energy in reserve.";
+  $("new").hidden=true;
+  $("rewards").hidden=false;
+  const primary=$("coursePrimary");
+  primary.hidden=!learner.cases[index];
+  if(learner.final>=23){primary.hidden=false;primary.textContent="Download credentials";primary.onclick=openRewards;}
+  else if(endUnlocked()){primary.hidden=false;primary.textContent="Final assessment · 25 MCQs";primary.onclick=()=>openQuiz(3);}
+  else if(learner.quizzes[index]>=8){
+    primary.textContent="Begin Level "+(index+2);
+    primary.onclick=()=>{learner.level++;quiz=null;saveLearner();planLevel();showCourse();};
+  }else{
+    primary.textContent="Level quiz · 10 MCQs";
+    primary.onclick=()=>openQuiz(index);
+  }
+}
+window.courseFinish=()=>{
+  if(demoActive||!learner.name)return;
+  const index=learner.level, scenario=cases[index];
+  const correct=nodes.filter(node=>node.report===node.type).length;
+  const checks=[
+    [nodes.every(node=>node.report),"File all eight device reports."],
+    [correct>=7,"Get at least seven diagnoses right."],
+    [energy>=scenario.reserve,"Keep at least "+scenario.reserve+" energy."],
+    [scenario.check(),scenario.requirement]
+  ];
+  const passed=checks.every(([ok])=>ok);
+  const result=$("results");
+  result.firstElementChild.textContent=passed?"Level test case passed":"Level test case needs another run";
+  const list=document.createElement("ul");
+  list.setAttribute("aria-label","Level test checks");
+  checks.forEach(([ok,label])=>{
+    const item=document.createElement("li");
+    item.textContent=(ok?"Passed · ":"Review · ")+label;
+    list.append(item);
+  });
+  result.insertBefore(list,result.lastElementChild);
+  if(passed&&!learner.cases[index]){
+    learner.cases[index]=true;
+    saveLearner();
+    const note=document.createElement("p");note.textContent="100 XP earned. Your level quiz is ready.";result.append(note);
+  }
+  log(passed?"Level test checks passed.":"Level test checks need review.");
+  showCourse();
+  return true;
+};
+function endDemo(){
+  clearTimeout(demoTimer);
+  demoActive=false;
+  $("demoBanner").hidden=true;
+  $("gameConsole").inert=false;
+  $("modeChange").disabled=false;
+  if(!$("enroll").open)$("enroll").showModal();
+}
+function autoplay(){
+  demoActive=true;
+  shift=1;plan=makePlan();start(false);
+  $("gameConsole").inert=true;
+  $("modeChange").disabled=true;
+  $("demoBanner").hidden=false;
+  const stages=[
+    ["Demo · Select the north voltage sensor and check it with an Eco scan.",()=>scan("eco")],
+    ["Demo · The sample shows low loss and jitter. File Healthy.",()=>{$("diagnosis").value="Healthy";fileReport();}],
+    ["Demo · The gateway returns an inconclusive Eco sample.",()=>{selectDevice(5);scan("eco");}],
+    ["Demo · Use Deep to confirm clock drift when a quick sample is unclear.",()=>scan("deep")],
+    ["Demo · File the confirmed fault. Your training starts next.",()=>{$("diagnosis").value="Clock drift";fileReport();}]
+  ];
+  function advance(index){
+    if(!demoActive)return;
+    if(index===stages.length){endDemo();return;}
+    const [caption,action]=stages[index];
+    $("demoStatus").textContent=caption;
+    action();
+    demoTimer=setTimeout(()=>advance(index+1),2150);
+  }
+  advance(0);
+}
+function chooseMode(mode){
+  setMode(mode);
+  $("setup").close();
+  if(!learner.name)autoplay();
+}
+function openQuiz(id){
+  if(id===3&&!endUnlocked())return;
+  if(id<3&&!learner.cases[id])return;
+  if(!quiz||quiz.id!==id||quiz.score!==null){
+    quiz={id,index:0,answers:Array(QUESTION_BANK[id].length).fill(null),score:null};
+    quiz.items=shuffled(QUESTION_BANK[id]).map(([prompt,correct,...wrong])=>({prompt,correct,options:shuffled([correct,...wrong])}));
+  }
+  $("assessment").showModal();
+  renderQuiz();
+}
+function renderQuiz(){
+  const {id,index,items,answers,score}=quiz;
+  const final=id===3,min=final?23:8;
+  $("quizTitle").textContent=final?"Final assessment":"Level "+(id+1)+" assessment";
+  $("quizHint").textContent=final?"25 questions · 90% minimum · 23 correct to unlock PNG credentials.":"10 questions · 8 correct to earn the badge and unlock the next step.";
+  const body=$("quizBody");
+  body.replaceChildren();
+  $("quizBack").hidden=score!==null;
+  $("quizBack").disabled=index===0;
+  if(score!==null){
+    const passed=score>=min;
+    const summary=document.createElement("p");summary.className="quiz-score";
+    summary.textContent=(passed?"Passed":"Try again")+" · "+score+"/"+items.length+" correct ("+Math.round(score/items.length*100)+"%)";
+    body.append(summary);
+    if(!final&&passed){
+      const note=document.createElement("p");note.textContent=cases[id].badge+" badge earned · +100 XP";body.append(note);
+    }
+    if(final&&passed){
+      const note=document.createElement("p");note.textContent="250 XP earned. All four badges and the certificate are available as PNGs.";body.append(note);
+    }else if(!passed){
+      const note=document.createElement("p");note.textContent="Review the questions below, then retry. Your best result is saved.";body.append(note);
+    }
+    if(!final||!passed){
+      const list=document.createElement("ol");
+      items.forEach((item,i)=>{
+        if(item.correct===answers[i])return;
+        const row=document.createElement("li");row.textContent=item.prompt+" Correct answer: "+item.correct;list.append(row);
+      });
+      if(list.children.length)body.append(list);
+    }
+    $("quizNext").disabled=false;
+    $("quizNext").textContent=passed?(final?"View credentials":id===2?"Open final assessment":"Continue training"):"Retry assessment";
+    $("quizNext").focus();
+    return;
+  }
+  const progress=document.createElement("p");progress.className="quiz-progress";progress.textContent="Question "+(index+1)+" / "+items.length;body.append(progress);
+  const group=document.createElement("fieldset");group.className="quiz-field";
+  const legend=document.createElement("legend");legend.textContent=items[index].prompt;legend.tabIndex=-1;group.append(legend);
+  items[index].options.forEach(option=>{
+    const label=document.createElement("label"),input=document.createElement("input");
+    input.type="radio";input.name="answer";input.checked=answers[index]===option;
+    input.onchange=()=>{quiz.answers[index]=option;$("quizNext").disabled=false;};
+    const text=document.createElement("span");text.textContent=option;label.append(input,text);group.append(label);
+  });
+  body.append(group);
+  $("quizNext").textContent=index===items.length-1?"Submit answers":"Next question";
+  $("quizNext").disabled=answers[index]===null;
+  legend.focus();
+}
+function gradeQuiz(){
+  if(quiz.answers.some(answer=>answer===null))return;
+  const {id,answers,items}=quiz;
+  quiz.score=items.filter((item,index)=>item.correct===answers[index]).length;
+  if(id===3)learner.final=Math.max(learner.final??0,quiz.score);
+  else learner.quizzes[id]=Math.max(learner.quizzes[id]??0,quiz.score);
+  saveLearner();showCourse();renderQuiz();
+}
+function quizForward(){
+  const {id,score,index,items}=quiz;
+  if(score!==null){
+    $("assessment").close();
+    if(score<(id===3?23:8)){quiz=null;openQuiz(id);return;}
+    if(id===3){openRewards();return;}
+    if(id===2){openQuiz(3);return;}
+    learner.level=id+1;quiz=null;saveLearner();planLevel();showCourse();
+    return;
+  }
+  if(quiz.answers[index]===null)return;
+  if(index===items.length-1)gradeQuiz();
+  else{quiz.index++;renderQuiz();}
+}
+function openRewards(){
+  const unlocked=learner.final>=23, buttons=$("awardButtons");
+  $("awardStatus").textContent=unlocked?"Final assessment passed · "+learner.final+"/25 correct · "+earnedXP()+" XP":"Earn level badges by passing the three quizzes. PNG downloads unlock at 23/25 on the final assessment.";
+  buttons.replaceChildren();
+  const entries=cases.map((level,index)=>[level.badge,learner.quizzes[index]>=8]).concat([["Grid Dispatch Certified",unlocked],["Completion certificate",unlocked]]);
+  entries.forEach(([title,earned],index)=>{
+    const control=document.createElement("button");
+    control.type="button";control.disabled=!unlocked;
+    control.textContent=unlocked?"Download "+title:title+" · "+(earned?"earned":"locked");
+    control.onclick=()=>downloadAward(title,index===entries.length-1);
+    buttons.append(control);
+  });
+  $("awardDialog").showModal();
+}
+function downloadAward(title,certificate){
+  if(learner.final<23)return;
+  const canvas=document.createElement("canvas");
+  canvas.width=certificate?1500:1000;canvas.height=certificate?1000:1000;
+  const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  ctx.fillStyle="#12251a";ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="#d9fc68";ctx.lineWidth=5;ctx.strokeRect(42,42,w-84,h-84);
+  ctx.strokeStyle="#527459";ctx.lineWidth=2;ctx.strokeRect(58,58,w-116,h-116);
+  ctx.fillStyle="#d9fc68";ctx.beginPath();ctx.arc(w/2,240,79,0,Math.PI*2);ctx.fill();
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#132619";ctx.font="bold 92px sans-serif";ctx.fillText("ϟ",w/2,244);
+  ctx.fillStyle="#d9fc68";ctx.font="bold 28px monospace";ctx.fillText("GRID DISPATCH TRAINING",w/2,365);
+  ctx.fillStyle="#f3f5e8";ctx.font="bold 57px sans-serif";ctx.fillText(title,w/2,455,w-175);
+  ctx.font="bold 66px sans-serif";ctx.fillText(learner.name,w/2,575,w-175);
+  ctx.fillStyle="#d9fc68";ctx.font="bold 38px monospace";ctx.fillText(earnedXP()+" XP EARNED",w/2,695);
+  ctx.fillStyle="#d7e8d4";ctx.font="27px sans-serif";ctx.fillText("Final assessment · "+learner.final+"/25 correct ("+Math.round(learner.final/25*100)+"%)",w/2,770);
+  ctx.font="22px sans-serif";ctx.fillText("Smart Grid Operations Simulator",w/2,860);
+  canvas.toBlob(blob=>{
+    if(!blob)return;
+    const path=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=path;link.download=title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png";
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(path),5000);
+  },"image/png");
+}
+function paintQR(id){
+  const canvas=$(id),size=QR_SIZE,margin=4,module=5,side=(size+margin*2)*module;
+  canvas.width=side;canvas.height=side;
+  const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,side,side);
+  ctx.fillStyle="#000";[...QR_BITS].forEach((bit,index)=>{
+    if(bit==="1")ctx.fillRect((index%size+margin)*module,(Math.floor(index/size)+margin)*module,module,module);
+  });
+}
+$("enrollForm").onsubmit=event=>{
+  event.preventDefault();
+  const name=$("learner").value.trim();
+  if(!name){$("learner").setCustomValidity("Enter your name.");$("learner").reportValidity();return;}
+  learner.name=name;saveLearner();$("enroll").close();planLevel();showCourse();
+};
+$("learner").oninput=()=>$("learner").setCustomValidity("");
+$("setup").addEventListener("cancel",event=>{if(!learner.name)event.preventDefault();});
+$("enroll").addEventListener("cancel",event=>event.preventDefault());
+$("pickMobile").onclick=()=>chooseMode("mobile");
+$("pickLaptop").onclick=()=>chooseMode("laptop");
+$("modeChange").onclick=()=>$("setup").showModal();
+$("shareButton").onclick=()=>$("share").showModal();
+$("skipDemo").onclick=endDemo;
+$("rewards").onclick=openRewards;
+$("quizClose").onclick=()=>$("assessment").close();
+$("quizNext").onclick=quizForward;
+$("quizBack").onclick=()=>{if(quiz.index>0){quiz.index--;renderQuiz();}};
+$("mobileLink").href=MOBILE_URL;
+paintQR("setupQr");paintQR("shareQr");
+$("restart").onclick=()=>{if(learner.name){planLevel();showCourse();}else start(false);};
+if(learner.name){
+  setMode(learner.mode==="mobile"?"mobile":"laptop");
+  planLevel();showCourse();
+}else{
+  const mobile=new URLSearchParams(location.search).get("mode")==="mobile"||matchMedia("(max-width: 800px)").matches;
+  $("pickMobile").classList.toggle("primary",mobile);
+  $("pickLaptop").classList.toggle("primary",!mobile);
+  $("setup").showModal();
+  $(mobile?"pickMobile":"pickLaptop").focus();
+}
+
 </script>
 </body>
 </html>
