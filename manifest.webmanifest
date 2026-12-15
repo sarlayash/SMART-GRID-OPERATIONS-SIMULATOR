@@ -1,0 +1,35 @@
+{
+  "id": "/SMART-GRID-OPERATIONS-SIMULATOR/",
+  "name": "Grid Dispatch Academy",
+  "short_name": "Grid Dispatch",
+  "description": "Train as a smart-grid operator. Scan, diagnose, and clear dispatch missions.",
+  "start_url": "/SMART-GRID-OPERATIONS-SIMULATOR/",
+  "scope": "/SMART-GRID-OPERATIONS-SIMULATOR/",
+  "display": "standalone",
+  "background_color": "#f3f6fd",
+  "theme_color": "#11183e",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "/SMART-GRID-OPERATIONS-SIMULATOR/app/icon-192-poster.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/SMART-GRID-OPERATIONS-SIMULATOR/app/icon-512-poster.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/SMART-GRID-OPERATIONS-SIMULATOR/app/maskable-512-poster.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

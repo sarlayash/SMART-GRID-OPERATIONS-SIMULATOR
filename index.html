@@ -1,18 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
-<script>
-if(location.protocol==="https:"){
-  const params=new URLSearchParams(location.search);
-  if(params.get("local")!=="1"){
-    const online=new URL("https://grid-dispatch-academy.stableflea2048.chatgpt.site");
-    for(const key of ["mode","leaderboard"]){
-      if(params.has(key))online.searchParams.set(key,params.get(key));
-    }
-    location.replace(online);
-  }
-}
-</script>
+<head><link rel="canonical" href="https://sarlayash.github.io/SMART-GRID-OPERATIONS-SIMULATOR/"><script>window.GRID_PUBLIC_CONFIG={"apiOrigin":"https://grid-dispatch-academy.stableflea2048.chatgpt.site","home":"https://sarlayash.github.io/SMART-GRID-OPERATIONS-SIMULATOR/"};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Diagnose sensor faults and conserve scan energy in a smart-grid operations game.">
@@ -42,11 +30,66 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 <style>
 .board-scroll{overflow:auto;margin:14px 0}.board-table{border-collapse:collapse;width:100%;min-width:500px;font-size:.91rem}.board-table th,.board-table td{padding:8px 9px;text-align:left;border-bottom:1px solid #cad5c6;vertical-align:top}.board-table th{background:#e3ebd8}.board-table tr[aria-current=true]{background:#eaf3d6}.board-table small{display:block;color:#40594a}.board-table td:nth-child(2),.board-table td:nth-child(4){white-space:nowrap}.board-table button{padding:5px 8px}.transfer-label{display:block;margin-top:12px}.transfer-file{display:block;max-width:100%;margin:8px 0;color:#14241d}.transfer-status{min-height:24px}.course-dialog.wide{width:min(780px,calc(100% - 24px))}
 @media(max-width:520px){nav{flex-wrap:wrap;padding-block:8px}.header-links{justify-content:start}.board-table{min-width:0}.board-table td,.board-table th{padding:7px 3px;font-size:.78rem}.board-table button{padding:5px 3px;font-size:.73rem}.board-table th:last-child{min-width:52px}}
-</style><style>.academy-link{display:inline-block;border:1px solid #a7b3a6;border-radius:6px;padding:9px 12px;color:#284835!important;font-size:.91rem;font-weight:650;text-decoration:none}.academy-link.primary{background:#d9fc68;color:#18270b!important}</style></head>
+</style><style>.cloud-link{display:inline-block;padding:9px 12px;border-radius:6px;font-weight:700;text-decoration:none;color:#18270b!important}.cloud-status{color:#eaece0;background:#18251c;padding:7px 11px;border-radius:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}.cloud-status a{color:#d9fc68}.cloud-status button{color:#eaece0}.course-dialog label[hidden]{display:none}</style>
+<style id="academy-design">
+:root{color-scheme:light;--bg:#f3f6fd;--card:#fff;--line:#dae2f2;--ink:#17203d;--muted:#50607f;--acid:#3952dd;--green:#2946c6;--mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at top,#e5ebff 0,#f3f6fd 57%);color:var(--ink)}
+header{color:#e9eeff;background:#11183e;border-color:#2e3760}nav{min-height:72px;gap:15px}main,nav{max-width:1440px;padding-inline:clamp(14px,4vw,52px)}
+.brand{font-size:1rem;letter-spacing:-.02em;text-transform:none;gap:10px}.brand-logo{display:block;width:42px;height:42px;border-radius:12px;box-shadow:0 0 0 1px #6476c7}.brand strong{display:block;font-weight:750}.brand small{display:block;color:#bdc9f2;font-size:.72rem;font-weight:500;letter-spacing:.02em}
+.header-links button{background:#1e2854;color:#f0f3ff;border:1px solid #3e4c85}.header-links button:hover:not(:disabled){border-color:#a6b8ff;box-shadow:none}
+button,select{min-height:44px;background:#fff;border-color:#bdcae5;color:#243562;border-radius:10px;font-weight:650}button:hover:not(:disabled){border-color:#405ae1;box-shadow:0 0 0 1px #405ae1}button:disabled{opacity:.62}.primary,.header-links .primary{color:#fff;background:#344bd4;border-color:#344bd4}.primary:hover:not(:disabled){background:#2338ba}.primary:disabled{color:#33416f;background:#e5eaf8;border-color:#bcc9e6}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3559f6;outline-offset:3px}
+.cloud-status{background:#fff;border:1px solid #d8e1f1;border-radius:12px;color:#33466d;padding:8px 12px;margin:16px 0 12px;min-width:0;box-shadow:0 2px 9px #2334740a}.cloud-status span{margin-inline-end:auto;font-size:.86rem;font-weight:650}.cloud-status button{color:#34476e;background:#fff}.cloud-status .primary{background:#344bd4;color:white}.cloud-status #academyReset,.cloud-status #academyLogoff{border-color:transparent}
+.course-bar{background:#f5f7ff;border:1px solid #cbd6f7;border-radius:12px;color:#1a2852}.course-title span{color:#465b8b}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:215px;border-radius:22px;background:radial-gradient(at 89% 28%,#4350ab 0,transparent 32%),linear-gradient(120deg,#131e4d,#263778);padding:clamp(20px,4vw,41px);margin:17px 0 14px;box-shadow:0 16px 36px #192d7c24;color:white}.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(113deg,transparent 0 27px,#b2c5ff26 28px 29px,transparent 30px 60px);mask-image:linear-gradient(90deg,transparent 22%,#000 100%);z-index:-1}.hero:after{content:"";position:absolute;width:280px;height:280px;right:5%;top:-70px;border-radius:50%;box-shadow:0 0 0 24px #9eb0fa18,0 0 0 60px #a6bbf91a,0 0 0 100px #a6bbf90f;border:1px solid #9de8ef95;z-index:-1}.hero h1{font-size:clamp(3rem,7vw,6.2rem);font-weight:750;letter-spacing:-.075em;line-height:.96}.hero h1 span{color:#a5f8f0}.hero .eyebrow{color:#becaff;font-size:.76rem}.hero p,.hero .lesson-brief{color:#e6ebff!important;max-width:670px}.hero .lesson-brief strong{color:#a5f8f0}.hero .actions button:not(.primary){color:white;background:#26386e;border-color:#8092c8}
+.stats{gap:10px;border:0;background:transparent;border-radius:0;overflow:visible;margin-bottom:15px}.stat,.stat:first-child{background:white;color:#1b2b55;border:1px solid #d8e1f4;border-radius:13px;padding:12px 15px;box-shadow:0 5px 12px #23347408}.stat span{color:#4c5e85}.stat strong,.stat:first-child strong{color:#293da3}.stat progress,.stat progress::-webkit-progress-bar{background:#e1e8fd;border-radius:6px}.stat progress::-webkit-progress-value{background:#4c64ec;border-radius:6px}.stat progress::-moz-progress-bar{background:#4c64ec;border-radius:6px}.stat strong.warn{color:#9a4620!important}
+.layout{grid-template-columns:minmax(0,1.68fr) minmax(348px,1fr);gap:14px}.panel{border-radius:16px;border:1px solid #d8e1f1;box-shadow:0 8px 24px #223d7010}.panel-head{padding:14px 16px}.map-panel{border-color:#333f7f;background:#0f1738}.map-panel .panel-head,.legend{background:#1c2855;border-color:#384985;color:#e4ebff}.map-panel .sub{color:#cdd7fb}.zone{background:#132050;border-color:#526caf;color:#e2eaff}.north{color:#cde2ff}
+.node{color:#eff3ff;min-height:46px;border:0;background:none}.node b{background:#223563;color:#d8e9ff;border-color:#7a99d8}.node span{background:#131f49}.node[aria-pressed=true] b,.node:hover b{outline-color:#a5f8f0}.node[aria-pressed=true] b{box-shadow:0 0 20px #91f7ee71}.node[data-state=surveyed] b{color:#ffdb89;border-color:#ffdb89}.node[data-state=filed] b{color:#9ef9e9;border-color:#79dfd1}.node[data-state=flagged] b{color:#ffb6b9;border-color:#f696a6}
+.console .panel h3{color:#203164}.badge{color:#3249b9;background:#edf1ff;border-color:#cfdbff}.readings{background:#d6e0f5;border-color:#d6e0f5;border-radius:9px}.reading{background:#f4f7ff}.reading span,.metric-label{color:#526590}.trace{background:#17224b;border-color:#415590;height:62px}.scans button{background:#edf1ff;border-color:#bed0ff}.scans button:first-child{background:#e2eaff;border-color:#abc0ff}.next{background:#edf2ff}.log .panel-head{background:#f0f4ff}.event time{color:#3c56ba}.results{background:#eef3ff;border-color:#a7bbf7}
+.course-dialog,dialog{background:white;color:#192749;border:1px solid #c5d1ee;border-radius:19px;box-shadow:0 22px 85px #12205467}dialog::backdrop{background:#111c45a8;backdrop-filter:blur(5px)}.course-dialog input[type=text]{background:#f7f9ff;color:#16254a;border-color:#bdccee}.course-dialog a{color:#2946c6!important}.quiz-field label{background:#f8faff;border-color:#cfdbf2}.quiz-field label:has(input:checked){background:#e9efff;border-color:#4465d6}.course-dialog .qr-picture{border-color:#d3dcee}.board-table th{background:#eef3ff}.board-table tr[aria-current=true]{background:#eef3ff}
+.welcome-brand{display:flex;align-items:center;gap:14px;margin-bottom:8px}.welcome-brand img{width:66px;height:66px;border-radius:16px}.welcome-brand h2{line-height:1.1}.welcome-brand small{color:#44598d;font-weight:700}.save-expiry{font-size:.86rem;color:#485f91}
+@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.hero{min-height:180px}.header-links{justify-content:flex-start}.stats{gap:8px}}
+@media(max-width:560px){nav{padding-block:9px}.brand-logo{width:37px;height:37px}.header-links{width:100%;gap:6px;flex-wrap:wrap}.header-links button{min-height:44px;font-size:.8rem;padding-inline:8px}.header-links button#modeChange{display:none}.hero{margin-top:12px;border-radius:15px;padding:19px 15px}.hero:after{right:-120px;opacity:.48}.hero p{font-size:.93rem}.cloud-status{margin-top:10px;padding:7px;gap:5px}.cloud-status span{width:100%;padding:3px 4px}.cloud-status button{font-size:.76rem;padding-inline:7px}.panel{border-radius:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:9px 11px}.map{height:330px}.course-dialog{padding:17px}.zone{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="manifest" href="/SMART-GRID-OPERATIONS-SIMULATOR/manifest.webmanifest">
+<link rel="icon" href="/SMART-GRID-OPERATIONS-SIMULATOR/app/favicon-poster.png" type="image/png">
+<link rel="apple-touch-icon" href="/SMART-GRID-OPERATIONS-SIMULATOR/app/apple-touch-poster.png">
+<style>
+button.home-brand{display:flex;align-items:center;gap:10px;padding:0;background:transparent;border:0;color:inherit;text-align:left;min-height:44px}button.home-brand:hover:not(:disabled){box-shadow:none}.home-brand:focus-visible{outline-color:#a5f8f0}
+dialog.home-modal{width:min(960px,calc(100% - 24px));max-width:none;padding:0;background:#f8faff;border:1px solid #bfcff0;border-radius:20px;overscroll-behavior:contain}.home-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr)}.home-art{background:#101936;display:flex;align-items:center;justify-content:center}.home-poster{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}.home-controls{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;justify-content:center}.home-controls .welcome-brand img{width:54px;height:54px}.home-controls .welcome-brand small{font-size:.8rem}.home-controls #guestStart .dialog-actions button,.home-controls #homeResume{width:100%}.home-controls .dialog-actions{gap:7px}.home-qr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:13px;margin:16px 0 0;background:#eef3ff;border:1px solid #d3dffa;border-radius:13px;padding:10px}.home-qr .qr-picture{width:126px;height:126px;image-rendering:pixelated}.home-qr figcaption{font-size:.91rem;line-height:1.35}.home-qr figcaption strong{display:block;color:#192b5b}.home-qr figcaption span{display:block;color:#4b5a80;margin:4px 0 5px}.home-qr a{font-size:.87rem;font-weight:700}.home-controls button{min-height:44px}
+@media(max-width:710px){.home-layout{grid-template-columns:1fr}.home-art{border-bottom:1px solid #283f7d}.home-poster{max-width:310px}.home-controls{padding:16px}.home-controls .welcome-brand h2{font-size:1.4rem}.home-qr{order:1}.home-controls>.dialog-actions{order:2}.home-qr .qr-picture{width:118px;height:118px}}
+</style>
+<meta name="theme-color" content="#11183e">
+<style>#guideBanner{border-inline-start:4px solid #445ee6;margin-bottom:12px;padding-block:8px}#audioCaption{padding:8px 12px;background:#eef2ff;border-radius:8px;margin-top:10px}#audioCaption p{margin-top:4px}.header-links #audioOpen{white-space:nowrap}.voice-picker{border:1px solid #dae2f2;border-radius:10px;padding:4px 10px;margin:14px 0;min-width:0}.voice-picker legend{font-weight:750;padding:0 5px}.voice-option{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.voice-option+ .voice-option{border-top:1px solid #dae2f2}.course-dialog .voice-option label{margin:0;display:flex;align-items:center;gap:5px}.voice-option input{accent-color:#344bd4}.voice-option button{min-height:44px}.voice-preview-status{min-height:1.4em}</style><style>
+.tutorial-player{position:sticky;top:8px;z-index:9;margin:14px 0;border:1px solid #bdcbed;border-radius:15px;background:#fff;padding:14px 16px;box-shadow:0 8px 22px #1c346034}
+.tutorial-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.tutorial-tag{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#435bbf}.tutorial-heading h2{font-size:1.18rem;margin-top:3px}.tutorial-hint{font-size:.78rem;color:var(--muted)}
+.tutorial-seek{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:4px 0}.tutorial-seek input{margin:0;width:100%;min-height:44px;accent-color:#405de3;cursor:pointer}.tutorial-time{font:650 .78rem var(--mono);color:#405584;white-space:nowrap}.tutorial-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 8px}.tutorial-chapters button{min-width:0;text-align:left;padding:5px 8px;font-size:.8rem;min-height:44px}.tutorial-chapters button[aria-current="step"]{background:#e8eeff;border-color:#657df0;color:#203da9}.tutorial-reading{font-size:.85rem;font-weight:650;color:#3046a7;margin-bottom:4px}.tutorial-reading:empty{display:none}
+.tutorial-captions p{line-height:1.45;margin:4px 0}.tutorial-captions [lang="hi-IN"]{color:#485a84}.tutorial-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.tutorial-controls .tutorial-skip{margin-inline-start:auto}.tutorial-mode #signedInControls,.tutorial-mode #courseBar,.tutorial-mode #guideBanner,.tutorial-mode .hero,.tutorial-mode .header-links{display:none}.tutorial-mode .stats{margin-block:10px 13px}
+@media(max-width:560px){.tutorial-player{padding:10px;top:4px}.tutorial-heading{flex-direction:column;gap:2px}.tutorial-heading h2{font-size:1.02rem}.tutorial-captions p{font-size:.83rem}.tutorial-controls{gap:5px}.tutorial-controls button{padding:6px 8px;font-size:.78rem}.tutorial-controls .tutorial-skip{margin-inline-start:0}.tutorial-chapters{display:flex;overflow-x:auto;padding-bottom:4px}.tutorial-chapters button{flex:0 0 auto;white-space:nowrap}.tutorial-mode .map{height:255px}}
+</style></head>
 <body>
-<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="academyOpen">Online Academy</button><button id="leaderboard">Local leaderboard</button><button id="transferButton">Transfer progress</button><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
-<main>
-<div id="demoBanner" class="demo-banner" hidden><span id="demoStatus" role="status"></span><button id="skipDemo">Skip demo</button></div>
+<script src="/SMART-GRID-OPERATIONS-SIMULATOR/assets/qr-2.0.4.js"></script>
+<header><nav><button type="button" id="showHome" class="brand home-brand" aria-label="Grid Dispatch home"><img class="brand-logo" src="/SMART-GRID-OPERATIONS-SIMULATOR/app/icon-192-poster.png" width="42" height="42" alt=""><span><strong>Grid Dispatch</strong><small>Training Academy</small></span></button><div class="header-links"><button id="audioOpen">Sound settings</button><button id="installApp" class="primary">Install app</button><button id="leaderboard">Leaderboard</button><button id="transferButton" hidden>Transfer progress</button><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
+<main><div class="cloud-status" id="signedInControls" hidden><span id="syncStatus" role="status"></span><button id="cloudReload" hidden>Use online save</button><button id="deviceKeep" hidden>Keep this device’s save</button><button id="reauth" hidden>Return to start</button><button id="saveAndLogOff" class="primary">Save and log off</button><button id="switchDevice">Switch device</button><button id="academyReset">Reset progress</button><button id="academyLogoff">Log off</button></div>
+<aside id="guideBanner" class="course-bar" hidden aria-label="Voice guide captions"><div class="course-title"><strong id="guideEn" lang="en-IN" aria-live="polite"></strong><span id="guideHi" lang="hi-IN"></span></div></aside>
+<section id="demoBanner" class="tutorial-player" aria-labelledby="demoStatus" hidden>
+  <audio crossorigin="anonymous" id="tutorialAudio" hidden preload="none"></audio>
+  <div class="tutorial-heading"><div><span class="tutorial-tag">Autoplay tutorial</span><h2 id="demoStatus" role="status"></h2></div><span id="demoHint" class="tutorial-hint" role="status"></span></div>
+  <div class="tutorial-seek"><input id="demoSeek" type="range" min="0" max="1" step="1" value="0" aria-label="Seek in tutorial"><span class="tutorial-time" id="demoTime" aria-hidden="true"></span></div>
+  <div class="tutorial-chapters" role="group" aria-label="Device chapters">
+    <button data-walk-chapter="1" title="North voltage sensor">1. Voltage sensor</button>
+    <button data-walk-chapter="2" title="Feeder current sensor">2. Current sensor</button>
+    <button data-walk-chapter="3">3. Protection relay</button>
+    <button data-walk-chapter="4">4. East smart meter</button>
+    <button data-walk-chapter="5" title="Transformer sensor">5. Transformer</button>
+    <button data-walk-chapter="6">6. Field gateway</button>
+    <button data-walk-chapter="7">7. South smart meter</button>
+    <button data-walk-chapter="8" title="Sectionalizer relay">8. Sectionalizer</button>
+  </div>
+  <div class="tutorial-reading" id="demoTelemetry"></div>
+  <div class="tutorial-captions" aria-label="Bilingual tutorial captions"><p lang="en-IN" id="demoEn"></p><p lang="hi-IN" id="demoHi"></p></div>
+  <div class="tutorial-controls"><button id="demoToggle">Pause tutorial</button><button id="demoReplay">Replay</button><button id="demoFinish" class="primary" hidden>Begin Level 1</button><button id="skipDemo" class="tutorial-skip">Skip to play</button></div>
+</section>
 <section id="courseBar" class="course-bar" aria-label="Learning progress" hidden>
   <div class="course-title"><strong id="courseTitle"></strong><span id="courseProgress"></span></div>
   <div class="course-actions"><button id="coursePrimary" class="primary" hidden></button><button id="rewards" hidden>Credentials</button></div>
@@ -79,12 +122,12 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 </div></section>
 <section class="panel log" aria-labelledby="logTitle"><div class="panel-head"><h2 id="logTitle">Dispatch log</h2><span class="sub mono">SIMULATED TELEMETRY</span></div><div class="body event-list" id="log" role="log"></div></section></div></div>
 </div></main>
-<dialog id="instructions"><h2>Run a dispatch shift</h2><ol><li>Select a device and run an <strong>Eco scan</strong> for a quick sample. A Deep scan captures a longer sample and identifies ambiguous faults.</li><li><strong>Healthy</strong> devices have low loss and jitter with zero checksum errors. <strong>Weak links</strong> drop packets. <strong>Clock drift</strong> drives up jitter. <strong>Packet corruption</strong> produces checksum errors.</li><li>File one diagnosis per device. Reports are final and the shift debrief reveals the actual condition of each device. Each training case has its own additional checks.</li><li>File <strong>eight reports</strong>, get at least <strong>seven correct</strong>, and meet the reserve shown in your test case. You have 72 energy and 23 actions. Energy left and unused actions improve your score.</li></ol><p>The dispatch format was inspired by <a style="color:var(--mint)" href="https://sarlayash.github.io/Railway-Dispatch-Simulator-Powered-by-Kapil/" target="_blank" rel="noopener noreferrer">Rail Command India</a>.</p><form method="dialog"><button class="primary">Back to dispatch</button></form></dialog>
+<dialog id="instructions"><h2>Run a dispatch shift</h2><ol><li>Select a device and run an <strong>Eco scan</strong> for a quick sample. A Deep scan captures a longer sample and identifies ambiguous faults.</li><li><strong>Healthy</strong> devices have low loss and jitter with zero checksum errors. <strong>Weak links</strong> drop packets. <strong>Clock drift</strong> drives up jitter. <strong>Packet corruption</strong> produces checksum errors.</li><li>File one diagnosis per device. Reports are final and the shift debrief reveals the actual condition of each device. Each training case has its own additional checks.</li><li>File <strong>eight reports</strong>, get at least <strong>seven correct</strong>, and meet the reserve shown in your test case. You have 72 energy and 23 actions. Energy left and unused actions improve your score.</li></ol><p>The dispatch format was inspired by Rail Command India.</p><div class="dialog-actions"><button id="watchTutorial" class="primary">Watch autoplay tutorial</button><form method="dialog"><button>Back to dispatch</button></form></div></dialog>
 
 <dialog id="setup" class="course-dialog" aria-labelledby="setupTitle">
   <h2 id="setupTitle">Choose your device</h2>
   <div class="qr-layout"><div><p id="modeHint">Choose a console layout. A short demo will show how to scan and file a report.</p>
-  <div class="dialog-actions"><a class="academy-link primary" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/">Play online</a><a class="academy-link" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/?leaderboard=1">Global leaderboard</a></div><div class="dialog-actions"><button id="setupImport">Import progress</button><button id="setupBoard">Saved learners</button></div><div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
+  <div class="dialog-actions"><button id="setupImport" hidden>Import progress</button><button id="setupBoard">Global leaderboard</button></div><div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
   <figure style="margin:0;text-align:center"><canvas class="qr-picture" id="setupQr" role="img" aria-label="QR code for the mobile game"></canvas><figcaption class="sub">Scan to play on a phone</figcaption></figure></div>
 </dialog>
 <dialog id="share" class="course-dialog" aria-labelledby="shareTitle">
@@ -100,7 +143,7 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 </dialog>
 <dialog id="assessment" class="course-dialog" aria-labelledby="quizTitle">
   <h2 id="quizTitle"></h2><p id="quizHint"></p><div id="quizBody"></div>
-  <div class="dialog-actions"><button id="quizBack">Previous</button><button class="primary" id="quizNext"></button><button id="quizClose">Back to console</button><button id="quizTransfer">Transfer progress</button></div>
+  <div class="dialog-actions"><button id="quizBack">Previous</button><button class="primary" id="quizNext"></button><button id="quizClose">Back to console</button><button id="quizAudio">Sound settings</button><button id="quizSaveOff">Save and log off</button><button id="quizTransfer" hidden>Transfer progress</button></div>
 </dialog>
 <dialog id="awardDialog" class="course-dialog" aria-labelledby="awardTitle">
   <h2 id="awardTitle">Training credentials</h2><p id="awardStatus"></p><div id="awardButtons" class="credential-grid"></div>
@@ -108,9 +151,10 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 </dialog>
 
 <dialog id="board" class="course-dialog wide" aria-labelledby="boardTitle">
-  <h2 id="boardTitle">Leaderboard</h2><p>Learner profiles saved or imported in this browser. Sorted by XP, then best final score.</p>
+  <h2 id="boardTitle">Global leaderboard</h2><p>Top 100 learners by XP, then best final assessment score.</p>
+<label id="leaderboardVisibility" hidden><input id="listedChoice" type="checkbox"> Show my learner name, XP, badges, and final score publicly.</label><p id="visibilityStatus" role="status"></p>
   <div id="boardRows" class="board-scroll"></div>
-  <div class="dialog-actions"><button id="boardTransfer">Import or export progress</button><button id="newLearner">New learner</button><form method="dialog"><button>Close</button></form></div>
+  <div class="dialog-actions"><button id="boardTransfer" hidden>Import or export progress</button><button id="newLearner" hidden>New learner</button><form method="dialog"><button>Close</button></form></div>
 </dialog>
 <dialog id="transfer" class="course-dialog" aria-labelledby="transferTitle">
   <h2 id="transferTitle">Resume on another device</h2>
@@ -122,12 +166,7 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
   <p id="transferStatus" class="transfer-status" role="status"></p>
   <form method="dialog" class="dialog-actions"><button>Close</button></form>
 </dialog>
-<dialog id="academyHandoff" class="course-dialog" aria-labelledby="academyHandoffTitle">
-<h2 id="academyHandoffTitle">Grid Dispatch Academy</h2>
-<p>Enter your name to play online and join the global leaderboard. You can bring progress from this browser into a new online session.</p>
-<div class="dialog-actions"><a class="academy-link primary" id="academyContinue" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/">Open Academy</a><a class="academy-link" id="academyMove" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/" hidden referrerpolicy="no-referrer">Bring my local progress</a><a class="academy-link" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/?leaderboard=1">Global leaderboard</a></div>
-<form method="dialog" class="dialog-actions"><button>Back to local game</button></form>
-</dialog><script>
+<script>
 "use strict";
 const $ = id => document.getElementById(id);
 const devices = [
@@ -180,32 +219,40 @@ function canScan(kind){
 }
 function scan(kind){
   if(!canScan(kind))return;
-  const deep=kind==="deep";
+  const deep=kind==="deep",previousEnergy=energy;
   energy-=deep?12:4;turns-=deep?2:1;nodes[selected].scan=kind;
   const map=$("map");map.classList.remove("pulse");void map.offsetWidth;map.classList.add("pulse");
   log(devices[selected][0]+" · "+(deep?"Deep scan captured a full sample.":"Eco scan captured a quick sample."));
-  settle();window.checkpointCourse?.();
+  const reserve=window.requiredReserve?.()??12;
+  if(previousEnergy>=reserve&&energy<reserve)window.guideEvent?.("reserve","warning");
+  else window.guideEvent?.(deep?"deep":nodes[selected].uncertain?"unclear":"eco",deep?"deep":"scan");
+  settle(true);window.checkpointCourse?.();
 }
 function fileReport(){
   const node=nodes[selected], choice=$("diagnosis").value;
   if(ended||!node.scan||node.report||!choice||turns<1)return;
   node.report=choice;turns--;
   log(devices[selected][0]+" · Filed "+choice.toLowerCase()+".");
-  $("diagnosis").value="";settle();window.checkpointCourse?.();
+  if(choice!==node.type)window.guideEvent?.("wrong_report","warning");
+  else if(node.uncertain&&node.scan!=="deep")window.guideEvent?.("unconfirmed","warning");
+  else window.guideEvent?.("filed","report");
+  $("diagnosis").value="";settle(true);window.checkpointCourse?.();
 }
-function settle(){
+function settle(feedback=false){
   const allFiled=nodes.every(node=>node.report);
   const scannedPending=nodes.some(node=>node.scan&&!node.report);
-  if(allFiled||turns===0||(!scannedPending&&(energy<4||turns<2)))finish();
+  if(allFiled||turns===0||(!scannedPending&&(energy<4||turns<2)))finish(feedback);
   render();
 }
-function finish(){
+function finish(feedback=false){
   ended=true;
   const correct=nodes.filter(n=>n.type===n.report).length;
   const score=correct*100+energy*2+turns*3;
   const won=nodes.every(n=>n.report)&&correct>=7&&energy>=12;
-  best=Math.max(best,score);
-  try{localStorage.setItem("grid-dispatch-best",String(best));}catch{}
+  if(!demoActive){
+    best=Math.max(best,score);
+    try{localStorage.setItem("grid-dispatch-best",String(best));}catch{}
+  }
   const result=$("results");
   const title=document.createElement("h2");title.textContent=won?"Shift cleared":"Shift targets missed";
   const desc=document.createElement("p");desc.textContent=correct+"/8 correct · "+energy+" energy remaining · "+score+" points";
@@ -217,7 +264,7 @@ function finish(){
     list.append(item);
   });
   result.replaceChildren(title,desc,list);result.hidden=false;
-  if(!window.courseFinish?.())log(won?"All shift targets met.":"Shift closed. Review the debrief for each device.");result.focus();
+  if(!window.courseFinish?.(feedback))log(won?"All shift targets met.":"Shift closed. Review the debrief for each device.");if(!demoActive)result.focus();
 }
 const buttons=devices.map(([id,name,x,y],i)=>{
   const button=document.createElement("button");button.className="node";
@@ -226,8 +273,8 @@ const buttons=devices.map(([id,name,x,y],i)=>{
   const label=document.createElement("span");label.textContent=id;
   button.append(icon,label);
   button.onclick=()=>{
-    selectDevice(i);window.checkpointCourse?.();
-    if(document.body.classList.contains("mode-mobile")||matchMedia("(max-width: 800px)").matches)$("deviceName").focus();
+    selectDevice(i);window.checkpointCourse?.();window.guideEvent?.(null,"select");
+    if(document.body.classList.contains("mode-mobile")||matchMedia("(max-width: 850px)").matches)$("deviceName").focus();
   };
   $("map").append(button);return button;
 });
@@ -244,9 +291,9 @@ function context(id){
 function drawMap(){
   const [ctx,w,h]=context("topology");
   const glow=ctx.createRadialGradient(w*.50,h*.53,9,w*.50,h*.53,w*.68);
-  glow.addColorStop(0,"#253d28");glow.addColorStop(1,"#0c1913");
+  glow.addColorStop(0,"#253872");glow.addColorStop(1,"#111a42");
   ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle="#304a36";ctx.lineWidth=.6;
+  ctx.strokeStyle="#394c86";ctx.lineWidth=.6;
   for(let index=0;index<25;index++){
     ctx.beginPath();
     for(let x=0;x<=w+5;x+=5){
@@ -256,7 +303,7 @@ function drawMap(){
     }
     ctx.stroke();
   }
-  ctx.fillStyle="#526b53";
+  ctx.fillStyle="#5973b0";
   for(let x=12;x<w;x+=22)for(let y=12;y<h;y+=22)ctx.fillRect(x,y,1,1);
   for(const [a,b] of routes){
     const [, ,ax,ay]=devices[a], [, ,bx,by]=devices[b];
@@ -264,17 +311,17 @@ function drawMap(){
     const active=a===selected||b===selected;
     ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(mid,y1);
     ctx.lineTo(mid,y2);ctx.lineTo(x2,y2);
-    ctx.strokeStyle=active?"#87bf61":"#56755a";ctx.lineWidth=active?2:1.3;ctx.stroke();
-    ctx.fillStyle=active?"#d9fc68":"#729176";ctx.fillRect(mid-2,y2-2,4,4);
+    ctx.strokeStyle=active?"#8feee8":"#5f7ed0";ctx.lineWidth=active?2:1.3;ctx.stroke();
+    ctx.fillStyle=active?"#a6fff5":"#7894da";ctx.fillRect(mid-2,y2-2,4,4);
   }
 }
 function drawTrace(data){
   const [ctx,w,h]=context("trace");
-  ctx.strokeStyle="#264533";ctx.lineWidth=1;
+  ctx.strokeStyle="#364b82";ctx.lineWidth=1;
   for(let x=10;x<w;x+=16){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
   for(let y=9;y<h;y+=11){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
   if(!data)return;
-  ctx.strokeStyle="#d9fc68";ctx.lineWidth=1.65;ctx.beginPath();
+  ctx.strokeStyle="#a6fff5";ctx.lineWidth=1.65;ctx.beginPath();
   for(let i=0;i<96;i++){
     const x=6+i*(w-12)/95;
     const amp=3+Math.min(data[1],38)*.33;
@@ -320,7 +367,7 @@ $("next").onclick=()=>{
   const nextControl=[$("eco"),$("deep"),$("diagnosis")].find(control=>!control.disabled);
   (nextControl??$("deviceName")).focus();
 };
-$("diagnosis").onchange=syncReport;$("help").onclick=()=>$("instructions").showModal();
+$("diagnosis").onchange=syncReport;$("help").onclick=()=>{$("instructions").showModal();window.guideEvent?.("tutorial","select",true);};
 $("restart").onclick=()=>start(false);$("new").onclick=()=>start(true);
 plan=makePlan();start(false);
 new ResizeObserver(()=>render()).observe($("map"));
@@ -420,19 +467,19 @@ const cases=[
     requirement:"Deep-scan and correctly diagnose SN-02, GW-06 and RL-08."
   }
 ];
-const emptyProfile=()=>({name:"",mode:"",level:0,cases:[false,false,false],quizzes:[null,null,null],final:null});
+const emptyProfile=()=>({name:"",mode:"",level:0,cases:[false,false,false],quizzes:[null,null,null],final:null,attempts:[0,0,0,0],tutorialSeen:false});
 let learner=emptyProfile();
 try{
-  const saved=JSON.parse(localStorage.getItem(COURSE_KEY)||"null");
+  const saved=null;
   if(saved && typeof saved.name==="string" && Array.isArray(saved.cases) && Array.isArray(saved.quizzes)){
     learner={...learner,...saved,level:Math.max(0,Math.min(2,Number(saved.level)||0))};
   }
 }catch{}
-const saveLearner=()=>{try{localStorage.setItem(COURSE_KEY,JSON.stringify(learner));}catch{}window.rememberLearner?.();};
+const saveLearner=()=>{if(window.cloudSave){window.cloudSave();return;}try{localStorage.setItem(COURSE_KEY,JSON.stringify(learner));}catch{}window.rememberLearner?.();};
 const profileXP=profile=>100*profile.cases.filter(Boolean).length+100*profile.quizzes.filter(x=>x>=8).length+(profile.final>=23?250:0);
 const earnedXP=()=>profileXP(learner);
 const endUnlocked=()=>learner.quizzes.every(x=>x>=8);
-let demoActive=false,demoTimer=0,quiz=null;
+let demoActive=false,quiz=null;
 function setMode(mode){
   learner.mode=mode;
   document.body.classList.toggle("mode-mobile",mode==="mobile");
@@ -446,7 +493,7 @@ function planLevel(){
   start(false);
   $("shift").textContent="LEVEL "+shift+" / 3";
 }
-window.courseShift=()=>learner.name?"LEVEL "+(learner.level+1)+" / 3":"";
+window.courseShift=()=>demoActive?"TUTORIAL":learner.name?"LEVEL "+(learner.level+1)+" / 3":"";
 function showCourse(){
   if(!learner.name)return;
   const index=learner.level, scenario=cases[index];
@@ -470,7 +517,8 @@ function showCourse(){
     primary.onclick=()=>openQuiz(index);
   }
 }
-window.courseFinish=()=>{
+window.requiredReserve=()=>learner.name?cases[learner.level].reserve:12;
+window.courseFinish=(feedback)=>{
   if(demoActive||!learner.name)return;
   const index=learner.level, scenario=cases[index];
   const correct=nodes.filter(node=>node.report===node.type).length;
@@ -497,60 +545,46 @@ window.courseFinish=()=>{
     const note=document.createElement("p");note.textContent="100 XP earned. Your level quiz is ready.";result.append(note);
   }
   log(passed?"Level test checks passed.":"Level test checks need review.");
+  if(feedback)window.guideEvent?.(passed?"case_pass":"case_review",passed?"success":"warning");
   showCourse();
   return true;
 };
-function endDemo(){
-  clearTimeout(demoTimer);
-  demoActive=false;
-  $("demoBanner").hidden=true;
-  $("gameConsole").inert=false;
-  $("modeChange").disabled=false;
-  if(!$("enroll").open)$("enroll").showModal();
-}
-function autoplay(){
-  demoActive=true;
-  shift=1;plan=makePlan();start(false);
-  $("gameConsole").inert=true;
-  $("modeChange").disabled=true;
-  $("demoBanner").hidden=false;
-  const stages=[
-    ["Demo · Select the north voltage sensor and check it with an Eco scan.",()=>scan("eco")],
-    ["Demo · The sample shows low loss and jitter. File Healthy.",()=>{$("diagnosis").value="Healthy";fileReport();}],
-    ["Demo · The gateway returns an inconclusive Eco sample.",()=>{selectDevice(5);scan("eco");}],
-    ["Demo · Use Deep to confirm clock drift when a quick sample is unclear.",()=>scan("deep")],
-    ["Demo · File the confirmed fault. Your training starts next.",()=>{$("diagnosis").value="Clock drift";fileReport();}]
-  ];
-  function advance(index){
-    if(!demoActive)return;
-    if(index===stages.length){endDemo();return;}
-    const [caption,action]=stages[index];
-    $("demoStatus").textContent=caption;
-    action();
-    demoTimer=setTimeout(()=>advance(index+1),2150);
-  }
-  advance(0);
-}
 function chooseMode(mode){
   setMode(mode);
   $("setup").close();
-  if(!learner.name)autoplay();
+  if(!learner.name)$("enroll").showModal();
 }
 function openQuiz(id){
   if(id===3&&!endUnlocked())return;
   if(id<3&&!learner.cases[id])return;
+  const bestScore=id===3?learner.final:learner.quizzes[id];
+  if(bestScore>=(id===3?23:8)){
+    if(id===3)openRewards();
+    return;
+  }
+  if(submissionCount(learner,id)>=2){
+    $("attemptGateTitle").textContent=id===3?"Final assessment closed":"Level "+(id+1)+" assessment closed";
+    $("attemptGateMessage").textContent="Both submissions have been used. Best score: "+bestScore+"/"+(id===3?25:10)+". Reset progress to start a new training run.";
+    $("attemptGate").showModal();
+    window.guideEvent?.("locked","warning");
+    return;
+  }
   if(!quiz||quiz.id!==id||quiz.score!==null){
     quiz={id,index:0,answers:Array(QUESTION_BANK[id].length).fill(null),score:null};
     quiz.items=shuffled(QUESTION_BANK[id]).map(([prompt,correct,...wrong])=>({prompt,correct,options:shuffled([correct,...wrong])}));
   }
   $("assessment").showModal();
   renderQuiz();
+  window.guideEvent?.("assessment","select");
 }
 function renderQuiz(){
   const {id,index,items,answers,score}=quiz;
   const final=id===3,min=final?23:8;
   $("quizTitle").textContent=final?"Final assessment":"Level "+(id+1)+" assessment";
-  $("quizHint").textContent=final?"25 questions · 90% minimum · 23 correct to unlock PNG credentials.":"10 questions · 8 correct to earn the badge and unlock the next step.";
+  const used=submissionCount(learner,id);
+  const hasRetake=used<2;
+  const rules=final?"25 questions · 90% minimum · 23 correct to unlock PNG credentials.":"10 questions · 8 correct to earn the badge and unlock the next step.";
+  $("quizHint").textContent=rules+" "+(score===null?(used===0?"First attempt. One retake is available.":"Retake · final attempt."):(hasRetake?"One of two submissions used.":"Both submissions used."));
   const body=$("quizBody");
   body.replaceChildren();
   $("quizBack").hidden=score!==null;
@@ -558,7 +592,7 @@ function renderQuiz(){
   if(score!==null){
     const passed=score>=min;
     const summary=document.createElement("p");summary.className="quiz-score";
-    summary.textContent=(passed?"Passed":"Try again")+" · "+score+"/"+items.length+" correct ("+Math.round(score/items.length*100)+"%)";
+    summary.textContent=(passed?"Passed":hasRetake?"Retake available":"Attempts used")+" · "+score+"/"+items.length+" correct ("+Math.round(score/items.length*100)+"%)";
     body.append(summary);
     if(!final&&passed){
       const note=document.createElement("p");note.textContent=cases[id].badge+" badge earned · +100 XP";body.append(note);
@@ -566,18 +600,18 @@ function renderQuiz(){
     if(final&&passed){
       const note=document.createElement("p");note.textContent="250 XP earned. All four badges and the certificate are available as PNGs.";body.append(note);
     }else if(!passed){
-      const note=document.createElement("p");note.textContent="Review the questions below, then retry. Your best result is saved.";body.append(note);
+      const note=document.createElement("p");note.textContent=hasRetake?"Review the questions you missed before your final attempt. Your best result is saved.":"The assessment is closed for this run. Reset progress to start a new training run.";body.append(note);
     }
     if(!final||!passed){
       const list=document.createElement("ol");
       items.forEach((item,i)=>{
         if(item.correct===answers[i])return;
-        const row=document.createElement("li");row.textContent=item.prompt+" Correct answer: "+item.correct;list.append(row);
+        const row=document.createElement("li");row.textContent=item.prompt+((passed||!hasRetake)?" Correct answer: "+item.correct:"");list.append(row);
       });
       if(list.children.length)body.append(list);
     }
     $("quizNext").disabled=false;
-    $("quizNext").textContent=passed?(final?"View credentials":id===2?"Open final assessment":"Continue training"):"Retry assessment";
+    $("quizNext").textContent=passed?(final?"View credentials":id===2?"Open final assessment":"Continue training"):hasRetake?"Use my retake":"Back to console";
     $("quizNext").focus();
     return;
   }
@@ -587,7 +621,7 @@ function renderQuiz(){
   items[index].options.forEach(option=>{
     const label=document.createElement("label"),input=document.createElement("input");
     input.type="radio";input.name="answer";input.checked=answers[index]===option;
-    input.onchange=()=>{quiz.answers[index]=option;$("quizNext").disabled=false;window.checkpointQuiz?.();};
+    input.onchange=()=>{window.guideEvent?.(null,"select");quiz.answers[index]=option;$("quizNext").disabled=false;window.checkpointQuiz?.();};
     const text=document.createElement("span");text.textContent=option;label.append(input,text);group.append(label);
   });
   body.append(group);
@@ -596,18 +630,22 @@ function renderQuiz(){
   legend.focus();window.checkpointQuiz?.();
 }
 function gradeQuiz(){
-  if(quiz.answers.some(answer=>answer===null))return;
+  if(quiz.score!==null||quiz.answers.some(answer=>answer===null))return;
   const {id,answers,items}=quiz;
+  if(submissionCount(learner,id)>=2){$("assessment").close();openQuiz(id);return;}
+  learner.attempts=Array.from({length:4},(_,index)=>submissionCount(learner,index));
+  learner.attempts[id]++;
   quiz.score=items.filter((item,index)=>item.correct===answers[index]).length;
   if(id===3)learner.final=Math.max(learner.final??0,quiz.score);
   else learner.quizzes[id]=Math.max(learner.quizzes[id]??0,quiz.score);
   learner.pendingQuiz=null;saveLearner();showCourse();renderQuiz();
+  window.guideEvent?.(quiz.score>=(id===3?23:8)?"passed":learner.attempts[id]<2?"retake":"locked",quiz.score>=(id===3?23:8)?"success":"warning");
 }
 function quizForward(){
   const {id,score,index,items}=quiz;
   if(score!==null){
     $("assessment").close();
-    if(score<(id===3?23:8)){quiz=null;openQuiz(id);return;}
+    if(score<(id===3?23:8)){quiz=null;if(submissionCount(learner,id)<2)openQuiz(id);return;}
     if(id===3){openRewards();return;}
     if(id===2){openQuiz(3);return;}
     learner.level=id+1;learner.checkpoint=null;learner.pendingQuiz=null;quiz=null;saveLearner();planLevel();showCourse();
@@ -637,7 +675,7 @@ function downloadAward(title,certificate){
   canvas.width=certificate?1500:1000;canvas.height=certificate?1000:1000;
   const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
   ctx.fillStyle="#12251a";ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle="#d9fc68";ctx.lineWidth=5;ctx.strokeRect(42,42,w-84,h-84);
+  ctx.strokeStyle="#a6fff5";ctx.lineWidth=5;ctx.strokeRect(42,42,w-84,h-84);
   ctx.strokeStyle="#527459";ctx.lineWidth=2;ctx.strokeRect(58,58,w-116,h-116);
   ctx.fillStyle="#d9fc68";ctx.beginPath();ctx.arc(w/2,240,79,0,Math.PI*2);ctx.fill();
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#132619";ctx.font="bold 92px sans-serif";ctx.fillText("ϟ",w/2,244);
@@ -676,7 +714,6 @@ $("pickMobile").onclick=()=>chooseMode("mobile");
 $("pickLaptop").onclick=()=>chooseMode("laptop");
 $("modeChange").onclick=()=>$("setup").showModal();
 $("shareButton").onclick=()=>$("share").showModal();
-$("skipDemo").onclick=endDemo;
 $("rewards").onclick=openRewards;
 $("quizClose").onclick=()=>$("assessment").close();
 $("quizNext").onclick=quizForward;
@@ -688,7 +725,7 @@ if(learner.name){
   setMode(learner.mode==="mobile"?"mobile":"laptop");
   planLevel();showCourse();
 }else{
-  const mobile=new URLSearchParams(location.search).get("mode")==="mobile"||matchMedia("(max-width: 800px)").matches;
+  const mobile=new URLSearchParams(location.search).get("mode")==="mobile"||matchMedia("(max-width: 850px)").matches;
   $("pickMobile").classList.toggle("primary",mobile);
   $("pickLaptop").classList.toggle("primary",!mobile);
   $("setup").showModal();
@@ -727,8 +764,12 @@ function cleanCheckpoint(value,level){
   if(!Number.isInteger(upgrades)||upgrades<0||upgrades>deep||23-value.turns!==eco+deep*2+reports+upgrades)return null;
   return {level,selected:value.selected,energy:value.energy,turns:value.turns,devices};
 }
+function submissionCount(profile,id){
+  return profile.attempts?.[id]??((id===3?profile.final:profile.quizzes[id])===null?0:1);
+}
 function cleanQuiz(value,profile){
   if(!value||![0,1,2,3].includes(value.id))return null;
+  if(submissionCount(profile,value.id)>=2||(value.id===3?profile.final>=23:profile.quizzes[value.id]>=8))return null;
   if(value.id===3?!profile.quizzes.every(n=>n>=8):value.id!==profile.level||!profile.cases[value.id])return null;
   const entries=QUESTION_BANK[value.id],length=entries.length;
   if(!Array.isArray(value.items)||value.items.length!==length||!Array.isArray(value.answers)||value.answers.length!==length||
@@ -754,8 +795,11 @@ function cleanProfile(profile){
     (profile.final!==null&&!profile.quizzes.every(n=>n>=8))||
     !profile.quizzes.slice(0,profile.level).every(n=>n>=8)||
     profile.cases.slice(profile.level+1).some(Boolean))return null;
+  const scores=[...profile.quizzes,profile.final];
+  if(profile.attempts!==undefined&&(!Array.isArray(profile.attempts)||profile.attempts.length!==4||
+    !profile.attempts.every((count,i)=>Number.isInteger(count)&&count>=0&&count<=2&&(count===0)===(scores[i]===null))))return null;
   const safe={name:profile.name.trim(),id:profile.id,mode:profile.mode==="mobile"?"mobile":"laptop",
-    level:profile.level,cases:profile.cases,quizzes:profile.quizzes,final:profile.final,
+    level:profile.level,cases:profile.cases,quizzes:profile.quizzes,final:profile.final,attempts:scores.map((_,i)=>submissionCount(profile,i)),tutorialSeen:profile.tutorialSeen!==false,
     updated:Number.isSafeInteger(profile.updated)&&profile.updated>=0?profile.updated:0};
   safe.checkpoint=cleanCheckpoint(profile.checkpoint,safe.level);
   safe.pendingQuiz=cleanQuiz(profile.pendingQuiz,safe);
@@ -841,7 +885,7 @@ function activateProfile(profile,chooseLocalLayout){
   learner=structuredClone(profile);
   ["board","transfer","setup","enroll","assessment"].forEach(id=>{if($(id).open)$(id).close();});
   if(chooseLocalLayout){
-    const phone=new URLSearchParams(location.search).get("mode")==="mobile"||matchMedia("(max-width: 800px)").matches;
+    const phone=new URLSearchParams(location.search).get("mode")==="mobile"||matchMedia("(max-width: 850px)").matches;
     learner.mode=phone?"mobile":"laptop";
   }
   setMode(learner.mode);
@@ -902,19 +946,923 @@ if(learner.name){
   restoreRun();
 }
 </script>
-<script>
-$("academyOpen").onclick=()=>{
-  const move=$("academyMove");
-  move.hidden=!learner.name;
-  if(learner.name){
-    window.checkpointCourse();
-    window.checkpointQuiz();
-    const local=cleanProfile(learner);
-    if(local)move.href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/#move="+encodeURIComponent(JSON.stringify(local));
-    else move.hidden=true;
-  }
-  $("academyHandoff").showModal();
-};
-</script></body>
-</html>
 
+<dialog id="cloudGate" class="course-dialog home-modal" aria-labelledby="cloudGateTitle">
+  <div class="home-layout">
+    <div class="home-art"><img class="home-poster" src="/SMART-GRID-OPERATIONS-SIMULATOR/app/launch-poster.webp" width="860" height="1075" alt="Grid Dispatch launch poster showing an illuminated smart grid, with sensors linked to a substation."></div>
+    <div class="home-controls">
+      <div class="welcome-brand"><img src="/SMART-GRID-OPERATIONS-SIMULATOR/app/icon-192-poster.png" width="54" height="54" alt=""><div><small>Smart grid operations</small><h2 id="cloudGateTitle">Grid Dispatch Academy</h2></div></div>
+      <p id="cloudGateMessage" role="status">Loading your game…</p>
+      <form id="guestStart" hidden>
+        <label for="guestName">Learner name</label><input id="guestName" type="text" autocomplete="name" maxlength="48" required>
+        <p id="guestError" role="status"></p>
+        <div class="dialog-actions"><button class="primary" id="guestBegin" type="submit">Begin game</button></div>
+      </form>
+      <button class="primary" id="homeResume" type="button" hidden>Continue game</button>
+      <div class="dialog-actions"><button id="welcomeAudio">Sound settings</button><button id="welcomeInstall">Install app</button><button id="enterResume" hidden>Enter resume code</button><button id="guestBoard" hidden>Leaderboard</button><button id="cloudRetry" hidden>Retry</button></div>
+      <figure class="home-qr">
+        <canvas class="qr-picture" id="homeQr" role="img" aria-label="QR code to open Grid Dispatch on a phone"></canvas>
+        <figcaption><strong>Scan to play on your phone</strong><span>Opens Grid Dispatch in your mobile browser.</span><a id="homeMobileLink" href="">Open mobile game</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</dialog>
+<dialog id="handoffDialog" class="course-dialog" aria-labelledby="handoffTitle">
+  <h2 id="handoffTitle">Switch device</h2>
+  <p>Scan the QR with your phone. On a laptop, open Grid Dispatch, select <strong>Enter resume code</strong>, and enter the code below.</p>
+  <div id="handoffReady" class="qr-only" hidden>
+    <canvas id="handoffQR" class="qr-picture" role="img" aria-label="One-time QR code to resume your current game"></canvas>
+    <strong id="handoffCode" class="mono" style="letter-spacing:.12em"></strong>
+    <p id="handoffExpiry"></p>
+  </div>
+  <p>The code works once, expires in five minutes, and moves your session off this device.</p>
+  <p id="handoffStatus" role="status"></p>
+  <div class="dialog-actions"><button id="handoffCopy" hidden>Copy resume link</button><button id="handoffRenew" hidden>New code</button><form method="dialog"><button>Close</button></form></div>
+</dialog>
+<dialog id="resumeDialog" class="course-dialog" aria-labelledby="resumeTitle">
+  <h2 id="resumeTitle">Resume your game</h2>
+  <p>Enter the code shown under Switch device on your other device.</p>
+  <form id="resumeForm"><label for="resumeCode">Resume code</label><input id="resumeCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="23" required>
+    <p id="resumeStatus" role="status"></p><div class="dialog-actions"><button id="resumeSubmit" class="primary" type="submit">Resume game</button><button id="resumeCancel" type="button">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="resetDialog" class="course-dialog" aria-labelledby="resetTitle">
+  <h2 id="resetTitle">Reset progress?</h2>
+  <p>This clears your cases, quiz answers, XP, badges, and final score, and removes your leaderboard entry. You’ll start at Level 1 with the same name.</p>
+  <div class="dialog-actions"><button id="confirmReset" class="primary">Reset and start Level 1</button><form method="dialog"><button>Cancel</button></form></div>
+  <p id="resetError" role="status"></p>
+</dialog>
+
+<dialog id="saveOffDialog" class="course-dialog" aria-labelledby="saveOffTitle">
+  <h2 id="saveOffTitle">Save and log off</h2>
+  <p>Save your place now and get a one-time code for your next visit. The code works for <strong>30 days</strong>.</p>
+  <div id="saveOffReady" class="qr-only" hidden>
+    <canvas id="saveOffQR" class="qr-picture" role="img" aria-label="QR code to resume your saved Grid Dispatch game"></canvas>
+    <strong id="saveOffCode" class="mono" style="letter-spacing:.11em"></strong>
+    <p id="saveOffExpiry" class="save-expiry"></p>
+    <p>Keep this code before closing the game. Scan the QR, open the copied link, or choose <strong>Enter resume code</strong> when you return.</p>
+  </div>
+  <p id="saveOffStatus" role="status"></p>
+  <div class="dialog-actions"><button id="confirmSaveOff" class="primary">Save and get code</button><button id="copySavedLink" hidden>Copy resume link</button><button id="copySavedCode" hidden>Copy code</button><button id="closeSaveOff">Cancel</button></div>
+</dialog>
+<dialog id="installDialog" class="course-dialog" aria-labelledby="installTitle">
+  <h2 id="installTitle">Install Grid Dispatch</h2>
+  <p>Open the game once while connected, then play offline from your home screen or app launcher. Progress syncs when you reconnect with the game open, or the next time you open it online.</p>
+  <ul><li><strong>iPhone or iPad</strong> · In Safari, tap Share, then Add to Home Screen.</li><li><strong>Android</strong> · In Chrome, open the menu and choose Install app or Add to Home screen.</li><li><strong>Laptop</strong> · In Chrome or Edge, use the install icon in the address bar or the browser’s app menu.</li></ul>
+  <form method="dialog" class="dialog-actions"><button>Close</button></form>
+</dialog>
+<script>
+"use strict";
+let revision=0,listed=false,ready=false,saving=false,pending=false,conflict=false,syncTimer=0,savedSignature="";
+let changingSession=false,cloudAttached=false,needsReview=false,inFlightSignature="",resetPending=false,cloudConflict=null;
+const DEVICE_KEY="grid-dispatch-offline-v1";
+
+const ssConfig=window.GRID_PUBLIC_CONFIG;
+const sessionStore="grid-dispatch-cloud-session-v1";
+async function apiFetch(path,options={}){
+  if(!ssConfig)return fetch(path,options);
+  const headers=new Headers(options.headers);
+  try{
+    const token=localStorage.getItem(sessionStore);
+    if(token&&/^[0-9a-f]{64}$/.test(token))headers.set("Authorization","Bearer "+token);
+  }catch{}
+  const response=await fetch(ssConfig.apiOrigin+path,{...options,headers,mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});
+  if(response.ok&&["/api/session/start","/api/session/claim","/api/session/logoff","/api/session/park"].includes(path)){
+    const {sessionToken}=await response.clone().json();
+    try{
+      if(typeof sessionToken==="string"&&/^[0-9a-f]{64}$/.test(sessionToken))localStorage.setItem(sessionStore,sessionToken);
+      else if(sessionToken===null)localStorage.removeItem(sessionStore);
+    }catch{}
+  }
+  return response;
+}
+
+const syncStatus=$("syncStatus");
+const courseMessage=message=>syncStatus.textContent=message;
+const cloudMode=()=>learner.mode||(matchMedia("(max-width: 850px)").matches?"mobile":"laptop");
+const syncable=profile=>{
+  const clean=cleanProfile(profile);
+  if(!clean)return null;
+  const {mode,updated,...shared}=clean;
+  return shared;
+};
+const signature=(profile,visible)=>JSON.stringify({profile:syncable(profile),listed:visible});
+function readDevice(){
+  try{
+    const data=JSON.parse(localStorage.getItem(DEVICE_KEY)||"null");
+    const profile=cleanProfile(data?.profile);
+    if(!profile)return null;
+    return {...data,profile};
+  }catch{return null;}
+}
+function rememberDevice(){
+  if(!ready||!learner.name)return false;
+  const profile=cleanProfile(learner);
+  if(!profile)return false;
+  try{
+    localStorage.setItem(DEVICE_KEY,JSON.stringify({profile,listed,revision,cloudAttached,savedSignature,inFlightSignature,resetPending}));
+    return true;
+  }catch{
+    courseMessage("Device storage is unavailable. Keep this game open until it syncs.");
+    return false;
+  }
+}
+function clearDevice(){
+  try{localStorage.removeItem(DEVICE_KEY);}catch{}
+}
+function armSync(delay){
+  clearTimeout(syncTimer);
+  if(navigator.onLine!==false&&!conflict)syncTimer=setTimeout(flushProgress,delay);
+}
+function scheduleSave(){
+  if(!ready||!learner.name||changingSession)return;
+  learner.id??=crypto.randomUUID();
+  const current=signature(learner,listed);
+  pending=current!==savedSignature||resetPending;
+  const saved=rememberDevice();
+  if(!pending||conflict)return;
+  if(saved&&navigator.onLine===false)courseMessage("Offline · saved on this device");
+  armSync(120);
+}
+window.cloudSave=scheduleSave;
+async function sessionState(){
+  const response=await apiFetch("/api/progress",{cache:"no-store",signal:AbortSignal.timeout(4500)});
+  if(!response.ok)throw Error("Session service unavailable");
+  return response.json();
+}
+function showConflict(account,message){
+  cloudConflict=account;
+  conflict=true;pending=true;
+  rememberDevice();
+  courseMessage(message);
+  $("cloudReload").hidden=!account?.profile;
+  $("deviceKeep").hidden=!account?.profile||account.profile.id!==learner.id;
+  $("reauth").hidden=!!account?.profile;
+}
+function acceptCloud(account){
+  revision=account.revision;listed=account.listed;cloudAttached=true;
+  inFlightSignature="";resetPending=false;conflict=false;cloudConflict=null;pending=false;
+  savedSignature=signature(account.profile,listed);
+  activateDevice(account.profile,"Progress synced");
+}
+async function reconcile(){
+  const account=await sessionState();
+  if(!account.authenticated){
+    if(cloudAttached){
+      showConflict(null,"This online session ended. Your progress is still saved on this device.");
+      return false;
+    }
+    const response=await apiFetch("/api/session/start",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:learner.name,localId:learner.id}),signal:AbortSignal.timeout(9000)});
+    if(!response.ok)throw Error("Could not create the online session");
+    const started=await response.json();
+    revision=started.revision;cloudAttached=true;savedSignature=signature(started.profile,false);
+    needsReview=false;rememberDevice();
+    return true;
+  }
+  if(account.profile?.id!==learner.id){
+    showConflict(account,"This browser has another online game. Your device save is safe.");
+    return false;
+  }
+  const remote=signature(account.profile,account.listed);
+  const local=signature(learner,listed);
+  cloudAttached=true;
+  if(remote===local){
+    revision=account.revision;savedSignature=remote;inFlightSignature="";
+  }else if(account.revision===revision||remote===savedSignature||remote===inFlightSignature||revision===0){
+    revision=account.revision;savedSignature=remote;inFlightSignature="";
+  }else if(local===savedSignature&&!resetPending){
+    acceptCloud(account);
+  }else{
+    showConflict(account,"This device and the online game both changed. Choose which save to keep.");
+    return false;
+  }
+  needsReview=false;
+  rememberDevice();
+  return true;
+}
+async function flushProgress(){
+  if(!ready||saving||conflict||navigator.onLine===false||(!pending&&!needsReview))return;
+  saving=true;
+  try{
+    if((needsReview||!cloudAttached)&&!await reconcile())return;
+    const profile=syncable(learner);
+    if(!profile)return;
+    const sent=signature(learner,listed),reset=resetPending;
+    if(sent===savedSignature&&!reset){pending=false;courseMessage("Progress synced");return;}
+    inFlightSignature=sent;rememberDevice();
+    courseMessage("Syncing progress…");
+    const response=await apiFetch("/api/progress",{method:"PUT",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({profile,listed,revision,reset}),keepalive:true,signal:AbortSignal.timeout(12000)});
+    if(response.status===409||response.status===401){needsReview=true;pending=true;armSync(250);return;}
+    if(!response.ok)throw Error("Save unavailable");
+    revision=(await response.json()).revision;
+    savedSignature=sent;inFlightSignature="";
+    if(reset)resetPending=false;
+    pending=signature(learner,listed)!==sent||resetPending;
+    courseMessage(pending?"Saved on this device · syncing changes":"Progress synced");
+    rememberDevice();
+    if(pending)armSync(0);
+  }catch{
+    needsReview=true;pending=true;
+    if(rememberDevice())courseMessage(navigator.onLine===false?"Offline · saved on this device":"Saved on this device · sync will retry");
+    armSync(5000);
+  }finally{saving=false;}
+}
+function setCloudProfile(profile){
+  learner=profile?{...profile,mode:profile.mode||cloudMode()}:emptyProfile();
+  if(profile){setMode(learner.mode);restoreRun();}
+}
+function activateDevice(profile,message){
+  if($("cloudGate").open)$("cloudGate").close();
+  setCloudProfile(profile);
+  $("listedChoice").checked=listed;
+  $("signedInControls").hidden=false;
+  $("cloudReload").hidden=true;$("deviceKeep").hidden=true;$("reauth").hidden=true;
+  ready=true;
+  courseMessage(message);
+  rememberDevice();
+  queueMicrotask(()=>{
+    if(ready&&!demoActive&&learner.tutorialSeen===false&&!learner.checkpoint)window.startGuidedTutorial?.();
+  });
+}
+function restoreDevice(snapshot){
+  revision=Number.isSafeInteger(snapshot.revision)?snapshot.revision:0;
+  listed=snapshot.listed===true;cloudAttached=snapshot.cloudAttached===true;
+  savedSignature=typeof snapshot.savedSignature==="string"?snapshot.savedSignature:"";
+  inFlightSignature=typeof snapshot.inFlightSignature==="string"?snapshot.inFlightSignature:"";
+  resetPending=snapshot.resetPending===true;
+  pending=signature(snapshot.profile,listed)!==savedSignature||resetPending;
+  needsReview=true;
+  activateDevice(snapshot.profile,navigator.onLine===false?"Offline · saved on this device":"Device save restored");
+  armSync(0);
+}
+function showGuest(){
+  $("cloudGateMessage").textContent=navigator.onLine===false?"You’re offline. Enter your name to play.":"Enter your name to start Level 1.";
+  $("guestStart").hidden=false;$("guestBoard").hidden=false;$("enterResume").hidden=false;$("homeResume").hidden=true;
+  try{
+    const moved=cleanProfile(JSON.parse(sessionStorage.getItem("grid-academy-migration")||"null"));
+    if(moved)$("guestName").value=moved.name;
+  }catch{}
+  if(!$("resumeDialog").open)$("guestName").focus();
+}
+async function bootCloud(){
+  $("cloudRetry").hidden=true;
+  const local=readDevice();
+  if(local){if(!ready)restoreDevice(local);return;}
+  if(navigator.onLine===false){showGuest();return;}
+  $("cloudGateMessage").textContent="Loading your game…";
+  try{
+    const account=await sessionState();
+    if(account.profile){acceptCloud(account);return;}
+    showGuest();
+    if(new URLSearchParams(location.search).has("leaderboard"))openGlobalBoard();
+  }catch{showGuest();}
+}
+async function openGlobalBoard(){
+  if(!$("board").open)$("board").showModal();
+  const output=$("boardRows");
+  output.textContent="Loading rankings…";
+  $("leaderboardVisibility").hidden=!ready;
+  try{
+    const response=await apiFetch("/api/leaderboard",{cache:"no-store"});
+    if(!response.ok)throw Error("Could not load rankings");
+    const {entries}=await response.json();
+    output.replaceChildren();
+    if(!entries.length){output.textContent="No learners have shared a score yet.";return;}
+    const table=document.createElement("table");table.className="board-table";
+    const head=table.createTHead().insertRow();
+    ["Learner","XP","Badges","Final"].forEach(label=>{
+      const cell=document.createElement("th");cell.scope="col";cell.textContent=label;head.append(cell);
+    });
+    const body=table.createTBody();
+    entries.forEach((entry,index)=>{
+      const row=body.insertRow();
+      [String(index+1)+". "+entry.name,entry.xp,entry.badges.join(", ")||"—",entry.final===null?"—":entry.final+"/25"]
+        .forEach(value=>row.insertCell().textContent=value);
+    });
+    output.append(table);
+  }catch{output.textContent="The global leaderboard needs a connection. You can keep playing offline.";}
+}
+$("listedChoice").onchange=()=>{
+  if(!learner.name){$("listedChoice").checked=listed;return;}
+  listed=$("listedChoice").checked;scheduleSave();
+  $("visibilityStatus").textContent=listed?"Your next sync will publish your leaderboard entry.":"Your next sync will remove your leaderboard entry.";
+};
+$("cloudRetry").onclick=bootCloud;
+$("cloudReload").onclick=()=>{
+  if(!cloudConflict?.profile)return;
+  if(window.confirm("Replace this device’s save with the online save? Unsynced changes on this device will be lost.")){
+    acceptCloud(cloudConflict);
+  }
+};
+$("deviceKeep").onclick=()=>{
+  if(!cloudConflict?.profile||cloudConflict.profile.id!==learner.id)return;
+  if(!window.confirm("Replace the online save with your progress on this device?"))return;
+  revision=cloudConflict.revision;
+  savedSignature=signature(cloudConflict.profile,cloudConflict.listed);
+  cloudConflict=null;conflict=false;needsReview=false;pending=true;
+  $("cloudReload").hidden=true;$("deviceKeep").hidden=true;
+  rememberDevice();armSync(0);
+};
+$("guestBoard").onclick=openGlobalBoard;
+$("leaderboard").onclick=openGlobalBoard;
+$("setupBoard").onclick=openGlobalBoard;
+$("cloudGate").addEventListener("cancel",event=>{if(!ready)event.preventDefault();});
+$("showHome").onclick=()=>{
+  if(!ready||demoActive||$("cloudGate").open)return;
+  $("cloudGateMessage").textContent="Continue your saved game.";
+  $("guestStart").hidden=true;$("enterResume").hidden=true;$("guestBoard").hidden=false;$("homeResume").hidden=false;
+  $("cloudGate").showModal();
+  $("homeResume").focus();
+};
+$("homeResume").onclick=()=>$("cloudGate").close();
+$("homeMobileLink").href=MOBILE_URL;
+paintQR("homeQr");
+$("guestStart").onsubmit=event=>{
+  event.preventDefault();
+  const name=$("guestName").value.trim();
+  if(!name){$("guestError").textContent="Enter your name.";return;}
+  let moved=null;
+  try{moved=cleanProfile(JSON.parse(sessionStorage.getItem("grid-academy-migration")||"null"));sessionStorage.removeItem("grid-academy-migration");}catch{}
+  const profile=moved?.name.toLowerCase()===name.toLowerCase()?{...moved,name}:{...emptyProfile(),name,id:crypto.randomUUID()};
+  revision=0;listed=false;pending=true;needsReview=true;cloudAttached=false;
+  activateDevice(profile,navigator.onLine===false?"Offline · saved on this device":"Saved on this device");
+  armSync(0);
+};
+$("reauth").onclick=()=>{
+  if(window.confirm("End this device’s game and clear its saved copy?")){clearDevice();ready=false;location.reload();}
+};
+$("academyLogoff").onclick=async()=>{
+  const button=$("academyLogoff");
+  button.disabled=true;
+  changingSession=true;
+  try{
+    while(saving)await new Promise(resolve=>setTimeout(resolve,60));
+    if(pending&&!conflict)await flushProgress();
+    if(pending||conflict){courseMessage("Your device save is safe. Connect and sync before logging off.");return;}
+    const response=await apiFetch("/api/session/logoff",{method:"POST",signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw Error();
+    clearDevice();ready=false;location.reload();
+  }catch{courseMessage("Could not log off. Try again.");}
+  finally{changingSession=false;button.disabled=false;}
+};
+$("academyReset").onclick=()=>{
+  $("resetError").textContent="";
+  $("resetDialog").showModal();
+};
+$("confirmReset").onclick=async()=>{
+  const button=$("confirmReset");
+  button.disabled=true;changingSession=true;clearTimeout(syncTimer);
+  try{
+    while(saving)await new Promise(resolve=>setTimeout(resolve,60));
+    listed=false;resetPending=true;quiz=null;best=0;
+    try{localStorage.removeItem("grid-dispatch-best");}catch{}
+    $("listedChoice").checked=false;$("resetDialog").close();
+    setCloudProfile({...emptyProfile(),name:learner.name,id:learner.id,mode:learner.mode,tutorialSeen:learner.tutorialSeen});
+    courseMessage("Progress reset on this device · Level 1");
+  }finally{changingSession=false;button.disabled=false;scheduleSave();}
+};
+window.addEventListener("online",()=>{if(ready){needsReview=true;armSync(0);}else if(!$("resumeDialog").open)bootCloud();});
+window.addEventListener("offline",()=>{if(ready&&rememberDevice())courseMessage("Offline · saved on this device");else if(!ready)showGuest();});
+window.addEventListener("pagehide",()=>{if(pending)flushProgress();});
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"&&ready&&navigator.onLine!==false){needsReview=true;armSync(0);}
+  if(document.visibilityState==="hidden"&&pending)flushProgress();
+});
+if(location.hash.startsWith("#move=")){
+  try{sessionStorage.setItem("grid-academy-migration",decodeURIComponent(location.hash.slice(6)));}catch{}
+  history.replaceState(null,"",location.pathname+location.search);
+}
+if($("setup").open)$("setup").close();
+$("cloudGate").showModal();
+
+let handoff=null,handoffPoll=0,handoffClock=0,claiming=false;
+function drawHandoff(url,canvasId="handoffQR"){
+  const qr=qrcode(0,"M");
+  qr.addData(url,"Byte");qr.make();
+  const target=$(canvasId),modules=qr.getModuleCount(),quiet=4,cell=6;
+  target.width=target.height=(modules+quiet*2)*cell;
+  const ctx=target.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,target.width,target.height);ctx.fillStyle="#000";
+  for(let y=0;y<modules;y++)for(let x=0;x<modules;x++){
+    if(qr.isDark(y,x))ctx.fillRect((x+quiet)*cell,(y+quiet)*cell,cell,cell);
+  }
+}
+function stopHandoffTimers(){clearInterval(handoffPoll);clearInterval(handoffClock);}
+function showHandoffTime(){
+  if(!handoff)return;
+  const seconds=Math.max(0,Math.ceil((handoff.expires-Date.now())/1000));
+  $("handoffExpiry").textContent=seconds?"Expires in "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"):"Code expired. Generate a new one.";
+  if(!seconds){$("handoffCopy").disabled=true;stopHandoffTimers();}
+}
+async function issueHandoff(){
+  stopHandoffTimers();
+  $("handoffReady").hidden=true;$("handoffCopy").hidden=true;$("handoffRenew").hidden=true;
+  const status=$("handoffStatus");status.textContent="Saving your latest progress…";
+  try{
+    window.checkpointCourse();window.checkpointQuiz();
+    while(saving)await new Promise(resolve=>setTimeout(resolve,60));
+    if(pending&&!conflict)await flushProgress();
+    if(pending||conflict||!cloudAttached)throw Error("Progress is saved on this device. Connect to create a device-transfer code.");
+    const response=await apiFetch("/api/session/transfer",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(12000)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error);
+    handoff=data;
+    $("handoffCode").textContent=data.code.match(/.{4}/g).join(" ");
+    drawHandoff(data.url);
+    $("handoffReady").hidden=false;$("handoffCopy").hidden=false;$("handoffCopy").disabled=false;
+    status.textContent="";
+    showHandoffTime();handoffClock=setInterval(showHandoffTime,1000);
+    handoffPoll=setInterval(async()=>{
+      try{
+        const res=await apiFetch("/api/progress",{cache:"no-store",signal:AbortSignal.timeout(3000)});
+        if(res.ok&&!(await res.json()).authenticated){stopHandoffTimers();clearDevice();ready=false;location.reload();}
+      }catch{}
+    },2000);
+  }catch(error){status.textContent=error.message;}
+  finally{$("handoffRenew").hidden=false;}
+}
+function openHandoff(){
+  if(!$("handoffDialog").open)$("handoffDialog").showModal();
+  issueHandoff();
+}
+async function claimHandoff(code){
+  if(claiming)return;
+  const submit=$("resumeSubmit"),status=$("resumeStatus");
+  if(navigator.onLine===false){status.textContent="Connect to the internet to redeem a resume code.";return;}
+  if(ready||readDevice()){status.textContent="Log off the current device save before using a resume code.";return;}
+  claiming=true;submit.disabled=true;status.textContent="Opening your saved game…";
+  try{
+    const response=await apiFetch("/api/session/claim",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({code}),signal:AbortSignal.timeout(12000)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error);
+    $("resumeDialog").close();
+    if(!$("cloudGate").open)$("cloudGate").showModal();
+    await bootCloud();
+  }catch(error){status.textContent=error.message;}
+  finally{claiming=false;submit.disabled=false;}
+}
+$("switchDevice").onclick=openHandoff;
+$("quizTransfer").hidden=false;$("quizTransfer").textContent="Switch device";$("quizTransfer").onclick=openHandoff;
+$("handoffRenew").onclick=issueHandoff;
+$("handoffDialog").addEventListener("close",stopHandoffTimers);
+$("handoffCopy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(handoff.url);$("handoffStatus").textContent="Resume link copied.";}
+  catch{$("handoffStatus").textContent="Use the resume code above if copying is unavailable.";}
+};
+$("enterResume").onclick=()=>{
+  $("resumeStatus").textContent="";
+  $("resumeDialog").showModal();
+  $("resumeCode").focus();
+};
+$("resumeCancel").onclick=()=>$("resumeDialog").close();
+$("resumeForm").onsubmit=event=>{event.preventDefault();claimHandoff($("resumeCode").value);};
+function startWithResumeLink(){
+  const incoming=new URLSearchParams(location.hash.slice(1)).get("resume");
+  if(!incoming)return bootCloud();
+  history.replaceState(null,"",location.pathname+location.search);
+  $("resumeCode").value=incoming.slice(0,23);
+  $("resumeDialog").showModal();
+  claimHandoff(incoming).then(()=>{if(!ready)bootCloud();});
+}
+
+let installPrompt=null,savedExit=null,saveExitCode="",parkSaving=false;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/SMART-GRID-OPERATIONS-SIMULATOR/sw.js").catch(()=>{});
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;});
+window.addEventListener("appinstalled",()=>{installPrompt=null;});
+async function openInstall(){
+  if(installPrompt){
+    const prompt=installPrompt;installPrompt=null;
+    try{await prompt.prompt();return;}catch{}
+  }
+  $("installDialog").showModal();
+}
+$("installApp").onclick=openInstall;
+$("welcomeInstall").onclick=openInstall;
+function openSaveOff(){
+  savedExit=null;
+  saveExitCode=Array.from(crypto.getRandomValues(new Uint8Array(8)),value=>value.toString(16).padStart(2,"0")).join("").toUpperCase();
+  $("saveOffReady").hidden=true;$("confirmSaveOff").hidden=false;
+  $("copySavedLink").hidden=true;$("copySavedCode").hidden=true;
+  $("saveOffStatus").textContent="";$("closeSaveOff").textContent="Cancel";
+  if(!$("saveOffDialog").open)$("saveOffDialog").showModal();
+}
+$("saveAndLogOff").onclick=openSaveOff;
+$("quizSaveOff").onclick=openSaveOff;
+$("saveOffDialog").addEventListener("cancel",event=>{if(parkSaving||savedExit)event.preventDefault();});
+$("closeSaveOff").onclick=()=>{
+  if(parkSaving)return;
+  if(savedExit){location.replace(ssConfig?.home??"/");return;}
+  $("saveOffDialog").close();
+};
+$("confirmSaveOff").onclick=async()=>{
+  if(parkSaving||savedExit)return;
+  parkSaving=true;
+  const button=$("confirmSaveOff"),status=$("saveOffStatus");
+  button.disabled=true;$("closeSaveOff").disabled=true;status.textContent="Saving your latest progress…";
+  try{
+    window.checkpointCourse();window.checkpointQuiz();
+    while(saving)await new Promise(resolve=>setTimeout(resolve,60));
+    if(pending&&!conflict)await flushProgress();
+    if(pending||conflict||!cloudAttached)throw Error("Progress is saved on this device. Connect to get a 30-day resume code.");
+    const response=await apiFetch("/api/session/park",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({code:saveExitCode}),signal:AbortSignal.timeout(12000)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error);
+    savedExit=data;clearDevice();ready=false;stopHandoffTimers();
+    $("saveOffCode").textContent=data.code.match(/.{4}/g).join(" ");
+    $("saveOffExpiry").textContent="Valid until "+new Date(data.expires).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+    $("saveOffReady").hidden=false;
+    $("copySavedLink").hidden=false;$("copySavedCode").hidden=false;
+    $("confirmSaveOff").hidden=true;$("closeSaveOff").textContent="Done";
+    status.textContent="Saved and logged off.";
+    try{drawHandoff(data.url,"saveOffQR");}catch{status.textContent="Saved and logged off. Use the code or copy the resume link.";}
+  }catch(error){status.textContent=error.message;}
+  finally{parkSaving=false;button.disabled=false;$("closeSaveOff").disabled=false;}
+};
+async function copySaved(value,message){
+  if(!savedExit)return;
+  try{await navigator.clipboard.writeText(value);$("saveOffStatus").textContent=message;}
+  catch{$("saveOffStatus").textContent="Copy was unavailable. Keep the code shown above.";}
+}
+$("copySavedLink").onclick=()=>copySaved(savedExit?.url,"Resume link copied.");
+$("copySavedCode").onclick=()=>copySaved(savedExit?.code,"Resume code copied.");
+
+startWithResumeLink();
+</script>
+
+<audio crossorigin="anonymous" id="guideAudio" preload="none" hidden></audio>
+<dialog id="audioSettings" class="course-dialog" aria-labelledby="audioTitle">
+  <h2 id="audioTitle">Voice and sound</h2>
+  <p>Choose a voice for each language. Announcements play in Indian English first, then Hindi.</p>
+  <label><input id="voiceEnabled" type="checkbox"> Voice guidance</label>
+  <label><input id="soundEnabled" type="checkbox"> Sound effects</label>
+  <fieldset class="voice-picker">
+    <legend>Indian English</legend>
+    <div class="voice-option"><label><input type="radio" name="englishVoice" value="female"> Neerja · Female</label><button data-preview-voice="en-female" aria-label="Preview Neerja">Preview</button></div>
+    <div class="voice-option"><label><input type="radio" name="englishVoice" value="male"> Prabhat · Male</label><button data-preview-voice="en-male" aria-label="Preview Prabhat">Preview</button></div>
+  </fieldset>
+  <fieldset class="voice-picker">
+    <legend>Hindi</legend>
+    <div class="voice-option"><label><input type="radio" name="hindiVoice" value="female"> Swara · Female</label><button data-preview-voice="hi-female" aria-label="Preview Swara">Preview</button></div>
+    <div class="voice-option"><label><input type="radio" name="hindiVoice" value="male"> Madhur · Male</label><button data-preview-voice="hi-male" aria-label="Preview Madhur">Preview</button></div>
+  </fieldset>
+  <p class="voice-preview-status" id="voicePreviewStatus" role="status"></p>
+  <div id="audioCaption" hidden><p id="audioEn" lang="en-IN"></p><p id="audioHi" lang="hi-IN"></p></div>
+  <div class="dialog-actions"><button id="playGuide" class="primary">Play how-to guide</button><form method="dialog"><button>Close</button></form></div>
+</dialog>
+<dialog id="attemptGate" class="course-dialog" aria-labelledby="attemptGateTitle">
+  <h2 id="attemptGateTitle">Assessment closed</h2><p id="attemptGateMessage"></p>
+  <form method="dialog" class="dialog-actions"><button>Back to console</button></form>
+</dialog>
+<script>
+
+const VOICE_CUES={"tutorial":["Welcome to Grid Dispatch. Select a device on the map. Start with an eco scan. Use a deep scan if the signal is unclear. Read the results and file a diagnosis. Complete all eight reports and protect your energy reserve.","ग्रिड डिस्पैच में आपका स्वागत है। नक्शे पर एक उपकरण चुनें। पहले ईको स्कैन करें। अगर संकेत साफ़ न हों, तो डीप स्कैन करें। नतीजे पढ़ें और अपनी रिपोर्ट दर्ज करें। सभी आठ रिपोर्ट पूरी करें और बची हुई ऊर्जा का ध्यान रखें।"],"eco":["Eco scan complete. Check packet loss, jitter, and checksum errors before filing a diagnosis.","ईको स्कैन पूरा हुआ। रिपोर्ट दर्ज करने से पहले पैकेट लॉस, जिटर और चेकसम की गलतियाँ देखें।"],"unclear":["This sample is unclear. Use a deep scan to confirm the diagnosis.","इस नमूने से सही वजह साफ़ नहीं है। पुष्टि के लिए डीप स्कैन करें।"],"deep":["Deep scan complete. Read the confirmed finding and choose a diagnosis.","डीप स्कैन पूरा हुआ। पुष्टि किया गया नतीजा पढ़ें और सही विकल्प चुनें।"],"reserve":["You are below the required energy reserve. Review the test case before trying again.","आपकी बची हुई ऊर्जा ज़रूरी सीमा से कम है। दोबारा कोशिश करने से पहले टेस्ट केस देखें।"],"wrong_report":["That diagnosis did not match the device condition. Review your readings and the shift debrief.","आपकी रिपोर्ट उपकरण की असली स्थिति से मेल नहीं खाती। स्कैन के नतीजे और शिफ्ट की समीक्षा देखें।"],"unconfirmed":["This case needs a confirmed deep scan for that device. Check the test case instructions.","इस उपकरण के लिए इस टेस्ट केस में डीप स्कैन से पुष्टि ज़रूरी है। टेस्ट केस के निर्देश देखें।"],"filed":["Report filed. Select the next unreported device.","रिपोर्ट दर्ज हो गई है। अब वह उपकरण चुनें जिसकी रिपोर्ट बाकी है।"],"case_pass":["Test case passed. Your level assessment is ready.","टेस्ट केस पास हो गया। अब आप इस स्तर की परीक्षा दे सकते हैं।"],"case_review":["This case needs another run. Review your reports and the required energy reserve.","इस टेस्ट केस को दोबारा खेलें। अपनी रिपोर्ट और ज़रूरी ऊर्जा सीमा देखें।"],"assessment":["Choose one answer per question. Review your answers before submitting. You have one retake if needed.","हर सवाल का एक जवाब चुनें। जमा करने से पहले अपने जवाब देखें। ज़रूरत पड़ने पर आप एक बार दोबारा परीक्षा दे सकते हैं।"],"passed":["Assessment passed. Continue when you are ready.","आप परीक्षा में पास हो गए हैं। जब तैयार हों, आगे बढ़ें।"],"retake":["You did not pass this attempt. Review the questions you missed. You have one retake left.","आप इस कोशिश में पास नहीं हुए। जिन सवालों में गलती हुई, उन्हें देखें। आपके पास एक और मौका है।"],"locked":["Both attempts have been used. Reset your training progress to start a new run.","दोनों मौके इस्तेमाल हो चुके हैं। फिर से शुरू करने के लिए अपनी ट्रेनिंग की प्रगति रीसेट करें।"]};
+const settingsKey="grid-dispatch-audio-v1";
+let voice=true,sound=true,englishVoice="female",hindiVoice="female";
+try{
+  const options=JSON.parse(localStorage.getItem(settingsKey)||"null");
+  if(options){voice=options.voice!==false;sound=options.sound!==false;englishVoice=options.englishVoice==="male"?"male":"female";hindiVoice=options.hindiVoice==="male"?"male":"female";}
+}catch{}
+const speaker=$("guideAudio");
+const voiceNames={"en-female":"Neerja","en-male":"Prabhat","hi-female":"Swara","hi-male":"Madhur"};
+let current=null,queued=null,soundContext,tracks=[],previewVoice=null,clipSequence=0;
+const priority={tutorial:4,assessment:3,wrong_report:4,unconfirmed:4,reserve:4,locked:5,passed:5,retake:5,case_pass:5,case_review:5,unclear:3};
+const tones={
+  select:[[440,.042,0]],
+  scan:[[430,.085,0],[645,.105,.060]],
+  deep:[[330,.083,0],[495,.095,.052],[742,.125,.105]],
+  report:[[490,.075,0],[620,.095,.053]],
+  warning:[[350,.102,0],[252,.14,.090]],
+  success:[[392,.105,0],[524,.115,.095],[659,.17,.19]]
+};
+function playTone(kind){
+  if(!sound||!tones[kind])return;
+  const AudioEngine=window.AudioContext??window.webkitAudioContext;
+  if(!AudioEngine)return;
+  try{
+    soundContext??=new AudioEngine();
+    if(soundContext.state==="suspended")soundContext.resume().catch(()=>{});
+    const start=soundContext.currentTime+.014;
+    for(const [freq,length,offset] of tones[kind]){
+      const when=start+offset,source=soundContext.createOscillator(),gain=soundContext.createGain();
+      source.type="sine";source.frequency.value=freq;
+      gain.gain.setValueAtTime(.0001,when);
+      gain.gain.exponentialRampToValueAtTime(.038,when+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,when+length);
+      source.connect(gain).connect(soundContext.destination);source.start(when);source.stop(when+length+.005);
+    }
+  }catch{}
+}
+function showCue(key){
+  const pair=VOICE_CUES[key];if(!pair)return;
+  [$("guideEn"),$("guideHi"),$("audioEn"),$("audioHi")].forEach((label,index)=>label.textContent=pair[index%2]);
+  $("guideBanner").hidden=false;
+  $("audioCaption").hidden=false;
+}
+function stopAudio(){
+  clipSequence++;current=null;queued=null;tracks=[];previewVoice=null;
+  speaker.pause();
+  $("voicePreviewStatus").textContent="";
+}
+function advanceAudio(failed=false){
+  if(tracks.length){playTrack(tracks.shift());return;}
+  if(previewVoice){
+    $("voicePreviewStatus").textContent=failed?"This preview couldn’t play.":voiceNames[previewVoice]+" preview finished.";
+    previewVoice=null;
+  }
+  current=null;
+  const next=queued;queued=null;
+  if(next&&voice)playCue(next);
+}
+function playTrack(path){
+  const sequence=++clipSequence;
+  const advance=failed=>{if(sequence===clipSequence){clipSequence++;advanceAudio(failed);}};
+  speaker.onended=()=>advance(false);
+  speaker.onerror=()=>advance(true);
+  speaker.src="https://grid-dispatch-academy.stableflea2048.chatgpt.site/app/voice-v4/"+path+".mp3";
+  speaker.play().catch(()=>advance(true));
+}
+function playCue(key){
+  current=key;
+  tracks=["hi-"+hindiVoice+"-"+key];
+  playTrack("en-"+englishVoice+"-"+key);
+}
+window.stopGuideAudio=stopAudio;
+window.guideVoices=()=>voice?["en-"+englishVoice,"hi-"+hindiVoice]:null;
+window.guideEvent=(key,tone,replace=false)=>{
+  if(demoActive)return;
+  if(tone)playTone(tone);
+  if(!VOICE_CUES[key])return;
+  showCue(key);
+  if(!voice)return;
+  if(replace)stopAudio();
+  if(current===key||queued===key)return;
+  if(!current&&!previewVoice){playCue(key);return;}
+  if(!queued||(priority[key]??1)>=(priority[queued]??1))queued=key;
+};
+function saveAudio(){
+  try{localStorage.setItem(settingsKey,JSON.stringify({voice,sound,englishVoice,hindiVoice}));}catch{}
+}
+function showAudio(){
+  $("voiceEnabled").checked=voice;$("soundEnabled").checked=sound;
+  document.querySelector('input[name="englishVoice"][value="'+englishVoice+'"]').checked=true;
+  document.querySelector('input[name="hindiVoice"][value="'+hindiVoice+'"]').checked=true;
+  $("audioSettings").showModal();
+}
+$("audioOpen").onclick=showAudio;
+$("welcomeAudio").onclick=showAudio;
+$("quizAudio").onclick=showAudio;
+$("voiceEnabled").onchange=()=>{
+  voice=$("voiceEnabled").checked;saveAudio();
+  if(!voice)stopAudio();
+};
+$("soundEnabled").onchange=()=>{sound=$("soundEnabled").checked;saveAudio();if(sound)playTone("select");};
+document.querySelectorAll('input[name="englishVoice"],input[name="hindiVoice"]').forEach(option=>{
+  option.onchange=()=>{
+    if(option.name==="englishVoice")englishVoice=option.value;else hindiVoice=option.value;
+    saveAudio();
+  };
+});
+document.querySelectorAll("[data-preview-voice]").forEach(button=>{
+  button.onclick=()=>{
+    stopAudio();
+    previewVoice=button.dataset.previewVoice;
+    $("voicePreviewStatus").textContent="Playing "+voiceNames[previewVoice]+"’s preview.";
+    playTrack(previewVoice+"-preview");
+  };
+});
+$("audioSettings").addEventListener("close",()=>{if(previewVoice)stopAudio();});
+$("playGuide").onclick=()=>window.guideEvent("tutorial","select",true);
+
+</script>
+<script>
+
+const WALK_TEXT={"walk-intro":["Welcome. This walkthrough scans all eight devices, verifies the findings and files a report for each one. Watch the map and energy meter. This demonstration does not spend energy in your game.","स्वागत है। इस डेमो में हम आठों उपकरण स्कैन करेंगे, नतीजे जाँचेंगे और रिपोर्ट दर्ज करेंगे। नक्शे और ऊर्जा मीटर पर ध्यान दें। डेमो में आपके गेम की ऊर्जा खर्च नहीं होगी।"],"walk-voltage":["First, the north voltage sensor measures voltage. An Eco scan shows one percent packet loss, low jitter and no checksum errors. File Healthy.","पहला उपकरण उत्तर का वोल्टेज सेंसर है। ईको स्कैन में एक प्रतिशत पैकेट लॉस, कम जिटर और कोई चेकसम त्रुटि नहीं है। रिपोर्ट में स्वस्थ चुनें।"],"walk-current":["The feeder current sensor measures current. Seventeen percent of its packets are missing. Jitter is low and the packets that arrive pass their checks. File Weak link.","फीडर का करंट सेंसर धारा मापता है। सत्रह प्रतिशत पैकेट नहीं पहुँचे। जिटर कम है और पहुँचे हुए पैकेट सही हैं। रिपोर्ट में कमज़ोर लिंक चुनें।"],"walk-protection":["The protection relay helps protect equipment from faults. Jitter is thirty-seven milliseconds, while packet loss and checksum errors stay low. File Clock drift.","प्रोटेक्शन रिले खराबी से उपकरणों की सुरक्षा में मदद करता है। जिटर सैंतीस मिलीसेकंड है, जबकि पैकेट लॉस कम है और कोई चेकसम त्रुटि नहीं है। क्लॉक ड्रिफ्ट चुनें।"],"walk-east":["The east smart meter records electricity use. Its Eco scan found six checksum errors. The packets arrived, but their data failed the integrity check. File Packet corruption.","पूर्व का स्मार्ट मीटर बिजली की खपत दर्ज करता है। ईको स्कैन में छह चेकसम त्रुटियाँ मिलीं। पैकेट पहुँचे, लेकिन उनका डेटा सही नहीं था। पैकेट करप्शन चुनें।"],"walk-transformer":["The transformer sensor monitors transformer conditions. Loss and jitter are low, and there are no checksum errors. An Eco scan is enough. File Healthy.","ट्रांसफॉर्मर सेंसर उसकी स्थिति पर नज़र रखता है। पैकेट लॉस और जिटर कम हैं, और कोई चेकसम त्रुटि नहीं है। ईको स्कैन काफ़ी है। स्वस्थ चुनें।"],"walk-gateway":["The field gateway forwards data from devices. Its Eco reading is inconclusive. A Deep scan reveals high jitter and confirms clock drift. File Clock drift.","फील्ड गेटवे उपकरणों का डेटा आगे भेजता है। ईको स्कैन से वजह साफ़ नहीं हुई। डीप स्कैन अधिक जिटर दिखाता है और क्लॉक ड्रिफ्ट की पुष्टि करता है। क्लॉक ड्रिफ्ट चुनें।"],"walk-south":["The south smart meter also tracks electricity use. Its Eco sample is unclear. A Deep scan confirms high packet loss with little jitter. File Weak link.","दक्षिण का स्मार्ट मीटर भी बिजली की खपत दर्ज करता है। ईको नमूने से वजह साफ़ नहीं है। डीप स्कैन में अधिक पैकेट लॉस और कम जिटर दिखता है। कमज़ोर लिंक चुनें।"],"walk-sectionalizer":["The sectionalizer relay helps isolate faulty sections of a feeder. Its readings are normal, so use an Eco scan and file Healthy. All eight reports are now filed.","सेक्शनलाइज़र रिले फीडर के खराब हिस्से को अलग करने में मदद करता है। ईको स्कैन के नतीजे सामान्य हैं। स्वस्थ चुनें। अब आठों रिपोर्ट दर्ज हो गई हैं।"],"walk-outro":["Eight reports are correct, and sixteen energy remain. Use Eco scans for clear results and save Deep scans for uncertain readings. You’re ready to begin the levels.","आठों रिपोर्ट सही हैं और सोलह ऊर्जा बाकी है। साफ़ नतीजों के लिए ईको स्कैन करें और संदेह होने पर डीप स्कैन करें। अब आप लेवल शुरू कर सकते हैं।"]};
+const WALK_DURATION={"en-female-walk-intro":15.672,"en-female-walk-voltage":11.832,"en-female-walk-current":13.056,"en-female-walk-protection":12.528,"en-female-walk-east":14.688,"en-female-walk-transformer":12.888,"en-female-walk-gateway":13.416,"en-female-walk-south":13.488,"en-female-walk-sectionalizer":12.696,"en-female-walk-outro":12.432,"en-male-walk-intro":16.44,"en-male-walk-voltage":12.48,"en-male-walk-current":13.44,"en-male-walk-protection":12.696,"en-male-walk-east":14.592,"en-male-walk-transformer":13.584,"en-male-walk-gateway":13.512,"en-male-walk-south":13.584,"en-male-walk-sectionalizer":13.536,"en-male-walk-outro":13.68,"hi-female-walk-intro":16.56,"hi-female-walk-voltage":13.2,"hi-female-walk-current":13.824,"hi-female-walk-protection":14.712,"hi-female-walk-east":15.336,"hi-female-walk-transformer":14.016,"hi-female-walk-gateway":15.216,"hi-female-walk-south":15.312,"hi-female-walk-sectionalizer":14.208,"hi-female-walk-outro":13.968,"hi-male-walk-intro":17.328,"hi-male-walk-voltage":13.848,"hi-male-walk-current":14.832,"hi-male-walk-protection":15.216,"hi-male-walk-east":15.024,"hi-male-walk-transformer":15.096,"hi-male-walk-gateway":16.224,"hi-male-walk-south":16.296,"hi-male-walk-sectionalizer":15.36,"hi-male-walk-outro":14.64};
+const walkDevices=["voltage","current","protection","east","transformer","gateway","south","sectionalizer"];
+const walkStages=["walk-intro",...walkDevices.map(device=>"walk-"+device),"walk-outro"];
+const walkAudio=$("tutorialAudio");
+const walkSeek=$("demoSeek");
+const chapterButtons=[...document.querySelectorAll("[data-walk-chapter]")];
+let walk=null,walkTimer=0,walkTrack=0;
+
+function snapshotRun(){
+  return {plan,shift,nodes,selected,energy,turns,ended,choice:$("diagnosis").value,
+    results:[...$("results").childNodes],resultsHidden:$("results").hidden,log:[...$("log").childNodes]};
+}
+function restoreWalkRun(snapshot){
+  ({plan,shift,nodes,selected,energy,turns,ended}=snapshot);
+  $("results").replaceChildren(...snapshot.results);
+  $("results").hidden=snapshot.resultsHidden;
+  $("log").replaceChildren(...snapshot.log);
+  $("diagnosis").value=snapshot.choice;
+  render();
+}
+function stopWalkTrack(){
+  walkTrack++;
+  walkAudio.pause();
+  walkAudio.onended=null;walkAudio.onerror=null;walkAudio.onloadedmetadata=null;
+  walkAudio.removeAttribute("src");walkAudio.load();
+}
+function playWalkTrack(){
+  if(!walk||walk.paused||walk.scrubbing)return;
+  if(!walk.tracks.length){walk.narrating=false;return;}
+  const track=walk.tracks.shift(),sequence=++walkTrack;
+  const advance=()=>{if(sequence===walkTrack){walkTrack++;playWalkTrack();}};
+  walkAudio.onended=advance;
+  walkAudio.onerror=advance;
+  walkAudio.onloadedmetadata=()=>{
+    if(sequence===walkTrack&&track.offset>0){
+      walkAudio.currentTime=Math.min(track.offset,Math.max(0,walkAudio.duration-.04));
+    }
+  };
+  walkAudio.src="https://grid-dispatch-academy.stableflea2048.chatgpt.site/app/voice-v4/"+track.asset+".mp3";
+  walkAudio.play().catch(error=>{
+    if(sequence!==walkTrack||!walk||walk.paused)return;
+    if(error?.name==="NotAllowedError"){
+      walk.tracks.unshift(track);
+      walk.paused=true;
+      stopWalkTrack();
+      $("demoToggle").textContent="Play tutorial";
+      $("demoHint").textContent="Press Play to hear the tutorial.";
+      return;
+    }
+    walk.tracks=[];
+    walk.narrating=false;
+    $("demoHint").textContent="Follow the captions. You can also skip to play.";
+  });
+}
+function applyWalkActions(progress){
+  if(walk.device<0||walk.device>=devices.length)return;
+  const node=nodes[walk.device];
+  if(progress>=.10&&!node.scan)scan("eco");
+  if(progress>=.39&&node.uncertain&&node.scan==="eco")scan("deep");
+  if(progress>=.78&&!node.report){
+    $("diagnosis").value=node.type;
+    fileReport();
+  }
+  const sample=node.scan?(node.uncertain&&node.scan==="eco"?mixed:profiles[node.type]):null;
+  $("demoTelemetry").textContent=sample
+    ? (node.scan==="deep"?"Deep":"Eco")+" scan · "+sample[0]+"% loss · "+sample[1]+" ms jitter · "+sample[2]+" checksum errors"+(node.report?" · Report: "+node.report:"")
+    : "Device selected · waiting for Eco scan";
+}
+function tickWalk(){
+  if(!walk||walk.paused||walk.complete||walk.scrubbing)return;
+  const now=performance.now();
+  walk.elapsed+=Math.max(0,now-walk.last);
+  walk.last=now;
+  const fraction=Math.min(1,walk.elapsed/walk.duration);
+  applyWalkActions(fraction);
+  showWalkTime(walk.timeline[walk.step].start+Math.min(walk.elapsed,walk.duration));
+  if(fraction===1&&(!walk.narrating||walk.elapsed>walk.duration+5000)){
+    if(walk.step+1<walkStages.length)launchWalkStage(walk.step+1);
+    else completeWalk();
+  }
+}
+function makeWalkTimeline(){
+  const voiceIds=window.guideVoices?.()??[];
+  let offset=0;
+  return walkStages.map(key=>{
+    const tracks=voiceIds.map(id=>{
+      const asset=id+"-"+key;
+      return {asset,length:(WALK_DURATION[asset]??0)*1000};
+    });
+    const audioTime=tracks.reduce((sum,track)=>sum+track.length,0);
+    const captionTime=Math.max(7000,Math.min(12000,Math.max(...WALK_TEXT[key].map(text=>text.length))*43));
+    const duration=tracks.length?Math.max(8000,audioTime+250):captionTime;
+    const entry={key,start:offset,duration,tracks};
+    offset+=duration;
+    return entry;
+  });
+}
+function walkTimeText(ms){
+  const second=Math.floor(ms/1000);
+  return Math.floor(second/60)+":"+String(second%60).padStart(2,"0");
+}
+function showWalkTime(position,seeking=false){
+  const shown=position>=walk.total?Math.ceil(walk.total/1000):Math.floor(position/1000);
+  if(!seeking)walkSeek.value=String(shown);
+  const label=walkTimeText(shown*1000)+" / "+walkTimeText(Math.ceil(walk.total/1000)*1000);
+  $("demoTime").textContent=label;
+  walkSeek.setAttribute("aria-valuetext",label);
+}
+function tracksFrom(tracks,offset){
+  const remaining=[];
+  for(const track of tracks){
+    if(offset<track.length||track.length===0)remaining.push({asset:track.asset,offset:Math.max(0,offset)/1000});
+    offset-=track.length;
+  }
+  return remaining;
+}
+function launchWalkStage(step,offset=0){
+  stopWalkTrack();
+  const entry=walk.timeline[step],pair=WALK_TEXT[entry.key],device=step-1;
+  walk.step=step;walk.device=device;walk.elapsed=offset;walk.last=performance.now();
+  walk.tracks=tracksFrom(entry.tracks,offset);
+  walk.narrating=walk.tracks.length>0;
+  walk.duration=entry.duration;
+  $("demoStatus").textContent=step===0?"How the simulator works":device<devices.length?"Device "+(device+1)+" of 8 · "+devices[device][1]:"All eight reports filed";
+  $("demoEn").textContent=pair[0];$("demoHi").textContent=pair[1];
+  $("demoHint").textContent="";
+  showWalkTime(entry.start+offset);
+  chapterButtons.forEach(button=>{
+    if(Number(button.dataset.walkChapter)===step)button.setAttribute("aria-current","step");
+    else button.removeAttribute("aria-current");
+  });
+  $("demoTelemetry").textContent=device===devices.length?"8 correct reports · "+energy+" energy in reserve":"";
+  if(device>=0&&device<devices.length){selectDevice(device);applyWalkActions(offset/entry.duration);}
+  if(!walk.paused)playWalkTrack();
+}
+function completeWalk(moveFocus=true){
+  clearInterval(walkTimer);stopWalkTrack();walk.complete=true;
+  showWalkTime(walk.total);
+  $("demoStatus").textContent="Tutorial complete";
+  $("demoToggle").hidden=true;
+  $("demoFinish").hidden=false;
+  if(moveFocus)$("demoFinish").focus();
+}
+function seekWalk(position,play){
+  clearInterval(walkTimer);
+  stopWalkTrack();
+  walk.complete=false;walk.paused=!play;walk.scrubbing=false;
+  const point=Math.max(0,Math.min(walk.total,position));
+  const step=walk.timeline.findLastIndex(entry=>entry.start<=point);
+  shift=1;plan=makePlan();start(false);
+  for(let previous=1;previous<step&&previous<=devices.length;previous++){
+    walk.device=previous-1;
+    selectDevice(walk.device);
+    applyWalkActions(1);
+  }
+  $("demoToggle").hidden=false;
+  $("demoToggle").textContent=play?"Pause tutorial":"Play tutorial";
+  $("demoFinish").hidden=true;
+  launchWalkStage(step,point-walk.timeline[step].start);
+  if(point===walk.total)completeWalk(false);
+  else walkTimer=setInterval(tickWalk,100);
+}
+function resetWalk(){
+  walk.timeline=makeWalkTimeline();
+  const last=walk.timeline.at(-1);
+  walk.total=last.start+last.duration;
+  walkSeek.max=String(Math.ceil(walk.total/1000));
+  seekWalk(0,true);
+}
+function stopWalk(){
+  if(!walk)return;
+  clearInterval(walkTimer);stopWalkTrack();
+  const snapshot=walk.snapshot;
+  walk=null;demoActive=false;
+  document.body.classList.remove("tutorial-mode");
+  $("demoBanner").hidden=true;$("gameConsole").inert=false;
+  restoreWalkRun(snapshot);
+  if(!learner.tutorialSeen){learner.tutorialSeen=true;saveLearner();}
+  $("deviceName").focus({preventScroll:true});
+}
+window.startGuidedTutorial=()=>{
+  if(walk||!learner.name)return;
+  walk={snapshot:snapshotRun(),paused:false,complete:false,tracks:[]};
+  demoActive=true;window.stopGuideAudio?.();
+  document.body.classList.add("tutorial-mode");
+  $("gameConsole").inert=true;$("demoBanner").hidden=false;
+  $("demoFinish").textContent=learner.tutorialSeen?"Return to game":"Begin Level 1";
+  resetWalk();
+  $("demoBanner").scrollIntoView({block:"start",behavior:"instant"});
+  $("demoToggle").focus({preventScroll:true});
+};
+$("demoToggle").onclick=()=>{
+  if(!walk||walk.complete)return;
+  walk.paused=!walk.paused;
+  $("demoToggle").textContent=walk.paused?"Play tutorial":"Pause tutorial";
+  if(walk.paused){walkAudio.pause();return;}
+  walk.last=performance.now();
+  if(walkAudio.hasAttribute("src")&&!walkAudio.ended)walkAudio.play().catch(()=>{});
+  else playWalkTrack();
+};
+$("demoReplay").onclick=()=>{if(walk)resetWalk();};
+chapterButtons.forEach(button=>{
+  button.onclick=()=>{if(walk)seekWalk(walk.timeline[Number(button.dataset.walkChapter)].start,true);};
+});
+walkSeek.addEventListener("input",()=>{
+  if(!walk)return;
+  walk.scrubbing=true;
+  walkAudio.pause();
+  showWalkTime(Math.min(Number(walkSeek.value)*1000,walk.total),true);
+});
+function commitWalkSeek(){
+  if(walk?.scrubbing)seekWalk(Number(walkSeek.value)*1000,!walk.paused);
+}
+walkSeek.addEventListener("change",commitWalkSeek);
+walkSeek.addEventListener("blur",commitWalkSeek);
+$("demoFinish").onclick=stopWalk;
+$("skipDemo").onclick=stopWalk;
+$("watchTutorial").onclick=()=>{$("instructions").close();window.startGuidedTutorial();};
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"&&walk&&!walk.paused&&!walk.complete)$("demoToggle").click();
+});
+
+</script>
+</body>
+</html>
