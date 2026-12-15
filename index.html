@@ -26,9 +26,13 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 @media(max-width:510px){.qr-layout{grid-template-columns:1fr}.qr-layout .qr-picture{justify-self:center}.header-links button{padding:6px 7px;font-size:.75rem}.brand{gap:6px;font-size:.68rem;letter-spacing:.06em}.course-bar{align-items:start}.course-actions button{font-size:.83rem}}
 </style>
 
-</head>
+
+<style>
+.board-scroll{overflow:auto;margin:14px 0}.board-table{border-collapse:collapse;width:100%;min-width:500px;font-size:.91rem}.board-table th,.board-table td{padding:8px 9px;text-align:left;border-bottom:1px solid #cad5c6;vertical-align:top}.board-table th{background:#e3ebd8}.board-table tr[aria-current=true]{background:#eaf3d6}.board-table small{display:block;color:#40594a}.board-table td:nth-child(2),.board-table td:nth-child(4){white-space:nowrap}.board-table button{padding:5px 8px}.transfer-label{display:block;margin-top:12px}.transfer-file{display:block;max-width:100%;margin:8px 0;color:#14241d}.transfer-status{min-height:24px}.course-dialog.wide{width:min(780px,calc(100% - 24px))}
+@media(max-width:520px){nav{flex-wrap:wrap;padding-block:8px}.header-links{justify-content:start}.board-table{min-width:0}.board-table td,.board-table th{padding:7px 3px;font-size:.78rem}.board-table button{padding:5px 3px;font-size:.73rem}.board-table th:last-child{min-width:52px}}
+</style></head>
 <body>
-<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
+<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="leaderboard">Leaderboard</button><button id="transferButton">Transfer progress</button><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
 <main>
 <div id="demoBanner" class="demo-banner" hidden><span id="demoStatus" role="status"></span><button id="skipDemo">Skip demo</button></div>
 <section id="courseBar" class="course-bar" aria-label="Learning progress" hidden>
@@ -68,7 +72,7 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 <dialog id="setup" class="course-dialog" aria-labelledby="setupTitle">
   <h2 id="setupTitle">Choose your device</h2>
   <div class="qr-layout"><div><p id="modeHint">Choose a console layout. A short demo will show how to scan and file a report.</p>
-  <div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
+  <div class="dialog-actions"><button id="setupImport">Import progress</button><button id="setupBoard">Saved learners</button></div><div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
   <figure style="margin:0;text-align:center"><canvas class="qr-picture" id="setupQr" role="img" aria-label="QR code for the mobile game"></canvas><figcaption class="sub">Scan to play on a phone</figcaption></figure></div>
 </dialog>
 <dialog id="share" class="course-dialog" aria-labelledby="shareTitle">
@@ -84,11 +88,27 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 </dialog>
 <dialog id="assessment" class="course-dialog" aria-labelledby="quizTitle">
   <h2 id="quizTitle"></h2><p id="quizHint"></p><div id="quizBody"></div>
-  <div class="dialog-actions"><button id="quizBack">Previous</button><button class="primary" id="quizNext"></button><button id="quizClose">Back to console</button></div>
+  <div class="dialog-actions"><button id="quizBack">Previous</button><button class="primary" id="quizNext"></button><button id="quizClose">Back to console</button><button id="quizTransfer">Transfer progress</button></div>
 </dialog>
 <dialog id="awardDialog" class="course-dialog" aria-labelledby="awardTitle">
   <h2 id="awardTitle">Training credentials</h2><p id="awardStatus"></p><div id="awardButtons" class="credential-grid"></div>
   <form method="dialog" class="dialog-actions"><button>Back to console</button></form>
+</dialog>
+
+<dialog id="board" class="course-dialog wide" aria-labelledby="boardTitle">
+  <h2 id="boardTitle">Leaderboard</h2><p>Learner profiles saved or imported in this browser. Sorted by XP, then best final score.</p>
+  <div id="boardRows" class="board-scroll"></div>
+  <div class="dialog-actions"><button id="boardTransfer">Import or export progress</button><button id="newLearner">New learner</button><form method="dialog"><button>Close</button></form></div>
+</dialog>
+<dialog id="transfer" class="course-dialog" aria-labelledby="transferTitle">
+  <h2 id="transferTitle">Resume on another device</h2>
+  <p>Download your progress file and move it to your phone or laptop. Then open Grid Dispatch and choose <strong>Import progress</strong>. The file contains your learner name and progress. Share it only with people you choose.</p>
+  <div class="dialog-actions"><button id="exportProgress" class="primary">Download progress file</button></div>
+  <label class="transfer-label" for="progressFile">Import progress from a file</label>
+  <input class="transfer-file" type="file" id="progressFile" accept=".json,application/json">
+  <button id="importProgress" disabled>Import and resume</button>
+  <p id="transferStatus" class="transfer-status" role="status"></p>
+  <form method="dialog" class="dialog-actions"><button>Close</button></form>
 </dialog>
 <script>
 "use strict";
@@ -147,14 +167,14 @@ function scan(kind){
   energy-=deep?12:4;turns-=deep?2:1;nodes[selected].scan=kind;
   const map=$("map");map.classList.remove("pulse");void map.offsetWidth;map.classList.add("pulse");
   log(devices[selected][0]+" · "+(deep?"Deep scan captured a full sample.":"Eco scan captured a quick sample."));
-  settle();
+  settle();window.checkpointCourse?.();
 }
 function fileReport(){
   const node=nodes[selected], choice=$("diagnosis").value;
   if(ended||!node.scan||node.report||!choice||turns<1)return;
   node.report=choice;turns--;
   log(devices[selected][0]+" · Filed "+choice.toLowerCase()+".");
-  $("diagnosis").value="";settle();
+  $("diagnosis").value="";settle();window.checkpointCourse?.();
 }
 function settle(){
   const allFiled=nodes.every(node=>node.report);
@@ -189,7 +209,7 @@ const buttons=devices.map(([id,name,x,y],i)=>{
   const label=document.createElement("span");label.textContent=id;
   button.append(icon,label);
   button.onclick=()=>{
-    selectDevice(i);
+    selectDevice(i);window.checkpointCourse?.();
     if(document.body.classList.contains("mode-mobile")||matchMedia("(max-width: 800px)").matches)$("deviceName").focus();
   };
   $("map").append(button);return button;
@@ -279,7 +299,7 @@ $("next").onclick=()=>{
   const remaining=nodes.flatMap((node,i)=>node.report?[]:[i]);
   const next=remaining.find(i=>i>selected)??remaining[0];
   if(next===undefined)return;
-  selectDevice(next);
+  selectDevice(next);window.checkpointCourse?.();
   const nextControl=[$("eco"),$("deep"),$("diagnosis")].find(control=>!control.disabled);
   (nextControl??$("deviceName")).focus();
 };
@@ -391,8 +411,9 @@ try{
     learner={...learner,...saved,level:Math.max(0,Math.min(2,Number(saved.level)||0))};
   }
 }catch{}
-const saveLearner=()=>{try{localStorage.setItem(COURSE_KEY,JSON.stringify(learner));}catch{}};
-const earnedXP=()=>100*learner.cases.filter(Boolean).length+100*learner.quizzes.filter(x=>x>=8).length+(learner.final>=23?250:0);
+const saveLearner=()=>{try{localStorage.setItem(COURSE_KEY,JSON.stringify(learner));}catch{}window.rememberLearner?.();};
+const profileXP=profile=>100*profile.cases.filter(Boolean).length+100*profile.quizzes.filter(x=>x>=8).length+(profile.final>=23?250:0);
+const earnedXP=()=>profileXP(learner);
 const endUnlocked=()=>learner.quizzes.every(x=>x>=8);
 let demoActive=false,demoTimer=0,quiz=null;
 function setMode(mode){
@@ -426,7 +447,7 @@ function showCourse(){
   else if(endUnlocked()){primary.hidden=false;primary.textContent="Final assessment · 25 MCQs";primary.onclick=()=>openQuiz(3);}
   else if(learner.quizzes[index]>=8){
     primary.textContent="Begin Level "+(index+2);
-    primary.onclick=()=>{learner.level++;quiz=null;saveLearner();planLevel();showCourse();};
+    primary.onclick=()=>{learner.level++;learner.checkpoint=null;learner.pendingQuiz=null;quiz=null;saveLearner();planLevel();showCourse();};
   }else{
     primary.textContent="Level quiz · 10 MCQs";
     primary.onclick=()=>openQuiz(index);
@@ -549,13 +570,13 @@ function renderQuiz(){
   items[index].options.forEach(option=>{
     const label=document.createElement("label"),input=document.createElement("input");
     input.type="radio";input.name="answer";input.checked=answers[index]===option;
-    input.onchange=()=>{quiz.answers[index]=option;$("quizNext").disabled=false;};
+    input.onchange=()=>{quiz.answers[index]=option;$("quizNext").disabled=false;window.checkpointQuiz?.();};
     const text=document.createElement("span");text.textContent=option;label.append(input,text);group.append(label);
   });
   body.append(group);
   $("quizNext").textContent=index===items.length-1?"Submit answers":"Next question";
   $("quizNext").disabled=answers[index]===null;
-  legend.focus();
+  legend.focus();window.checkpointQuiz?.();
 }
 function gradeQuiz(){
   if(quiz.answers.some(answer=>answer===null))return;
@@ -563,7 +584,7 @@ function gradeQuiz(){
   quiz.score=items.filter((item,index)=>item.correct===answers[index]).length;
   if(id===3)learner.final=Math.max(learner.final??0,quiz.score);
   else learner.quizzes[id]=Math.max(learner.quizzes[id]??0,quiz.score);
-  saveLearner();showCourse();renderQuiz();
+  learner.pendingQuiz=null;saveLearner();showCourse();renderQuiz();
 }
 function quizForward(){
   const {id,score,index,items}=quiz;
@@ -572,7 +593,7 @@ function quizForward(){
     if(score<(id===3?23:8)){quiz=null;openQuiz(id);return;}
     if(id===3){openRewards();return;}
     if(id===2){openQuiz(3);return;}
-    learner.level=id+1;quiz=null;saveLearner();planLevel();showCourse();
+    learner.level=id+1;learner.checkpoint=null;learner.pendingQuiz=null;quiz=null;saveLearner();planLevel();showCourse();
     return;
   }
   if(quiz.answers[index]===null)return;
@@ -645,7 +666,7 @@ $("quizNext").onclick=quizForward;
 $("quizBack").onclick=()=>{if(quiz.index>0){quiz.index--;renderQuiz();}};
 $("mobileLink").href=MOBILE_URL;
 paintQR("setupQr");paintQR("shareQr");
-$("restart").onclick=()=>{if(learner.name){planLevel();showCourse();}else start(false);};
+$("restart").onclick=()=>{if(learner.name){planLevel();showCourse();window.checkpointCourse?.();}else start(false);};
 if(learner.name){
   setMode(learner.mode==="mobile"?"mobile":"laptop");
   planLevel();showCourse();
@@ -657,6 +678,212 @@ if(learner.name){
   $(mobile?"pickMobile":"pickLaptop").focus();
 }
 
+</script>
+
+<script>
+"use strict";
+const ROSTER_KEY="grid-dispatch-roster-v1";
+const FILE_FORMAT="grid-dispatch-progress";
+const fieldTypes=Object.keys(profiles);
+let roster=[];
+try{const saved=JSON.parse(localStorage.getItem(ROSTER_KEY)||"[]");if(Array.isArray(saved))roster=saved.map(cleanProfile).filter(Boolean);}catch{}
+function saveRoster(){
+  try{localStorage.setItem(ROSTER_KEY,JSON.stringify(roster));}catch{}
+}
+function badgeNames(profile){
+  const earned=cases.filter((_,i)=>profile.quizzes[i]>=8).map(scenario=>scenario.badge);
+  if(profile.final>=23)earned.push("Grid Dispatch Certified");
+  return earned;
+}
+function cleanCheckpoint(value,level){
+  if(!value||value.level!==level||!Array.isArray(value.devices)||value.devices.length!==8)return null;
+  if(!Number.isInteger(value.selected)||value.selected<0||value.selected>=8||
+     !Number.isInteger(value.energy)||value.energy<0||value.energy>72||
+     !Number.isInteger(value.turns)||value.turns<0||value.turns>23)return null;
+  const devices=value.devices;
+  if(!devices.every(item=>Array.isArray(item)&&item.length===2&&[null,"eco","deep"].includes(item[0])&&
+    (item[1]===null||(item[0]!==null&&fieldTypes.includes(item[1])))))return null;
+  const eco=devices.filter(item=>item[0]==="eco").length;
+  const deep=devices.filter(item=>item[0]==="deep").length;
+  const reports=devices.filter(item=>item[1]!==null).length;
+  const upgrades=(72-value.energy-eco*4-deep*12)/4;
+  if(!Number.isInteger(upgrades)||upgrades<0||upgrades>deep||23-value.turns!==eco+deep*2+reports+upgrades)return null;
+  return {level,selected:value.selected,energy:value.energy,turns:value.turns,devices};
+}
+function cleanQuiz(value,profile){
+  if(!value||![0,1,2,3].includes(value.id))return null;
+  if(value.id===3?!profile.quizzes.every(n=>n>=8):value.id!==profile.level||!profile.cases[value.id])return null;
+  const entries=QUESTION_BANK[value.id],length=entries.length;
+  if(!Array.isArray(value.items)||value.items.length!==length||!Array.isArray(value.answers)||value.answers.length!==length||
+    !Number.isInteger(value.index)||value.index<0||value.index>=length)return null;
+  const used=new Set(),items=[];
+  for(const [i,item] of value.items.entries()){
+    const known=entries.find(entry=>entry[0]===item?.prompt);
+    if(!known||used.has(known[0])||!Array.isArray(item.options)||item.options.length!==4||
+       new Set(item.options).size!==4||!item.options.every(option=>known.includes(option)&&option!==known[0])||
+       (value.answers[i]!==null&&!item.options.includes(value.answers[i])))return null;
+    used.add(known[0]);items.push({prompt:known[0],correct:known[1],options:item.options});
+  }
+  return {id:value.id,index:value.index,answers:value.answers,items,score:null};
+}
+function cleanProfile(profile){
+  if(!profile||typeof profile.name!=="string"||!profile.name.trim()||profile.name.length>48||
+    typeof profile.id!=="string"||!/^[a-f\d-]{36}$/i.test(profile.id)||
+    !Array.isArray(profile.cases)||profile.cases.length!==3||!profile.cases.every(value=>typeof value==="boolean")||
+    !Array.isArray(profile.quizzes)||profile.quizzes.length!==3||
+    !Number.isInteger(profile.level)||profile.level<0||profile.level>2)return null;
+  const isScore=(value,max)=>value===null||(Number.isInteger(value)&&value>=0&&value<=max);
+  if(!profile.quizzes.every((value,i)=>isScore(value,10)&&(value===null||profile.cases[i]))||!isScore(profile.final,25)||
+    (profile.final!==null&&!profile.quizzes.every(n=>n>=8))||
+    !profile.quizzes.slice(0,profile.level).every(n=>n>=8)||
+    profile.cases.slice(profile.level+1).some(Boolean))return null;
+  const safe={name:profile.name.trim(),id:profile.id,mode:profile.mode==="mobile"?"mobile":"laptop",
+    level:profile.level,cases:profile.cases,quizzes:profile.quizzes,final:profile.final,
+    updated:Number.isSafeInteger(profile.updated)&&profile.updated>=0?profile.updated:0};
+  safe.checkpoint=cleanCheckpoint(profile.checkpoint,safe.level);
+  safe.pendingQuiz=cleanQuiz(profile.pendingQuiz,safe);
+  return safe;
+}
+window.rememberLearner=()=>{
+  if(!learner.name)return;
+  learner.id??=crypto.randomUUID();
+  learner.updated=Date.now();
+  const profile=cleanProfile(learner);
+  if(!profile)return;
+  const index=roster.findIndex(item=>item.id===profile.id);
+  if(index<0)roster.push(profile);else roster[index]=profile;
+  saveRoster();
+  try{localStorage.setItem(COURSE_KEY,JSON.stringify(profile));}catch{}
+};
+window.checkpointCourse=()=>{
+  if(!learner.name||demoActive)return;
+  learner.checkpoint={level:learner.level,selected,energy,turns,devices:nodes.map(node=>[node.scan,node.report])};
+  saveLearner();
+};
+window.checkpointQuiz=()=>{
+  if(!learner.name||!quiz||quiz.score!==null)return;
+  learner.pendingQuiz=cleanQuiz(quiz,learner);
+  saveLearner();
+};
+function restoreRun(){
+  const saved=learner.checkpoint;
+  planLevel();
+  if(saved?.level===learner.level){
+    selected=saved.selected;energy=saved.energy;turns=saved.turns;
+    saved.devices.forEach(([scan,report],i)=>Object.assign(nodes[i],{scan,report}));
+    log("Resumed saved case · "+nodes.filter(node=>node.report).length+" reports filed.");
+    settle();
+  }
+  quiz=learner.pendingQuiz?structuredClone(learner.pendingQuiz):null;
+  showCourse();
+  if(quiz&&!$("coursePrimary").hidden){
+    $("coursePrimary").textContent=quiz.id===3?"Resume final assessment":"Resume level quiz";
+  }
+}
+function renderBoard(){
+  const target=$("boardRows");
+  target.replaceChildren();
+  const entries=[...roster].sort((a,b)=>profileXP(b)-profileXP(a)||(b.final??-1)-(a.final??-1)||a.name.localeCompare(b.name));
+  if(!entries.length){const empty=document.createElement("p");empty.textContent="No learners saved here yet.";target.append(empty);return;}
+  const table=document.createElement("table");table.className="board-table";
+  const head=table.createTHead().insertRow();
+  ["Learner","XP","Badges","Final","Profile"].forEach(label=>{
+    const col=document.createElement("th");col.scope="col";col.textContent=label;head.append(col);
+  });
+  const body=table.createTBody();
+  entries.forEach((profile,index)=>{
+    const row=body.insertRow(),mine=profile.id===learner.id;
+    const earned=badgeNames(profile);
+    if(mine)row.setAttribute("aria-current","true");
+    row.insertCell().textContent=(index+1)+". "+profile.name;
+    row.insertCell().textContent=profileXP(profile);
+    row.insertCell().textContent=earned.length?earned.join(", "):"—";
+    row.insertCell().textContent=profile.final===null?"—":profile.final+"/25";
+    const action=row.insertCell();
+    if(mine){action.textContent="Active";return;}
+    const resume=document.createElement("button");
+    resume.textContent="Resume";
+    resume.setAttribute("aria-label","Resume "+profile.name);
+    resume.onclick=()=>activateProfile(profile,false);
+    action.append(resume);
+  });
+  target.append(table);
+}
+function openBoard(){
+  renderBoard();
+  if(!$("board").open)$("board").showModal();
+}
+function openTransfer(){
+  $("exportProgress").disabled=!learner.name;
+  $("progressFile").value="";
+  $("importProgress").disabled=true;
+  $("transferStatus").textContent="";
+  if(!$("transfer").open)$("transfer").showModal();
+}
+function activateProfile(profile,chooseLocalLayout){
+  learner=structuredClone(profile);
+  ["board","transfer","setup","enroll","assessment"].forEach(id=>{if($(id).open)$(id).close();});
+  if(chooseLocalLayout){
+    const phone=new URLSearchParams(location.search).get("mode")==="mobile"||matchMedia("(max-width: 800px)").matches;
+    learner.mode=phone?"mobile":"laptop";
+  }
+  setMode(learner.mode);
+  restoreRun();
+  $("courseTitle").tabIndex=-1;$("courseTitle").focus();
+}
+$("leaderboard").onclick=openBoard;
+$("setupBoard").onclick=openBoard;
+$("boardTransfer").onclick=openTransfer;
+$("transferButton").onclick=openTransfer;
+$("setupImport").onclick=openTransfer;
+$("quizTransfer").onclick=openTransfer;
+$("progressFile").onchange=()=>$("importProgress").disabled=!$("progressFile").files.length;
+$("exportProgress").onclick=()=>{
+  if(!learner.name)return;
+  window.checkpointCourse();
+  window.checkpointQuiz();
+  const profile=cleanProfile(learner);
+  if(!profile){$("transferStatus").textContent="This profile could not be exported.";return;}
+  const blob=new Blob([JSON.stringify({format:FILE_FORMAT,version:1,profile},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="grid-dispatch-"+profile.id.slice(0,8)+".json";
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  $("transferStatus").textContent="Progress file ready. Import it from the other device.";
+};
+$("importProgress").onclick=async()=>{
+  const file=$("progressFile").files[0];
+  const status=$("transferStatus");
+  if(!file)return;
+  $("importProgress").disabled=true;
+  try{
+    if(file.size>100000)throw Error("Choose a Grid Dispatch progress file under 100 KB.");
+    let data;
+    try{data=JSON.parse(await file.text());}catch{throw Error("This file is not valid JSON.");}
+    if(data?.format!==FILE_FORMAT||data.version!==1)throw Error("Choose a Grid Dispatch progress file.");
+    const profile=cleanProfile(data.profile);
+    if(!profile)throw Error("This file has invalid learner progress.");
+    const existing=roster.find(item=>item.id===profile.id);
+    if(existing&&existing.updated>=profile.updated){
+      status.textContent="This browser already has an equally recent or newer save. Resume it from the leaderboard.";
+      return;
+    }
+    activateProfile(profile,true);
+  }catch(error){status.textContent=error.message;$("importProgress").disabled=false;}
+};
+$("newLearner").onclick=()=>{
+  if(learner.name){window.checkpointCourse();window.checkpointQuiz();}
+  $("board").close();
+  learner=emptyProfile();quiz=null;
+  $("courseBar").hidden=true;$("caseBrief").hidden=true;
+  $("learner").value="";
+  saveLearner();
+  if(!$("setup").open)$("setup").showModal();
+};
+if(learner.name){
+  window.rememberLearner();
+  restoreRun();
+}
 </script>
 </body>
 </html>
