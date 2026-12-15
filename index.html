@@ -30,9 +30,9 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 <style>
 .board-scroll{overflow:auto;margin:14px 0}.board-table{border-collapse:collapse;width:100%;min-width:500px;font-size:.91rem}.board-table th,.board-table td{padding:8px 9px;text-align:left;border-bottom:1px solid #cad5c6;vertical-align:top}.board-table th{background:#e3ebd8}.board-table tr[aria-current=true]{background:#eaf3d6}.board-table small{display:block;color:#40594a}.board-table td:nth-child(2),.board-table td:nth-child(4){white-space:nowrap}.board-table button{padding:5px 8px}.transfer-label{display:block;margin-top:12px}.transfer-file{display:block;max-width:100%;margin:8px 0;color:#14241d}.transfer-status{min-height:24px}.course-dialog.wide{width:min(780px,calc(100% - 24px))}
 @media(max-width:520px){nav{flex-wrap:wrap;padding-block:8px}.header-links{justify-content:start}.board-table{min-width:0}.board-table td,.board-table th{padding:7px 3px;font-size:.78rem}.board-table button{padding:5px 3px;font-size:.73rem}.board-table th:last-child{min-width:52px}}
-</style></head>
+</style><style>.academy-link{display:inline-block;border:1px solid #a7b3a6;border-radius:6px;padding:9px 12px;color:#284835!important;font-size:.91rem;font-weight:650;text-decoration:none}.academy-link.primary{background:#d9fc68;color:#18270b!important}</style></head>
 <body>
-<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="leaderboard">Leaderboard</button><button id="transferButton">Transfer progress</button><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
+<header><nav><div class="brand"><span class="mark" aria-hidden="true">ϟ</span> GRID DISPATCH</div><div class="header-links"><button id="academyOpen">Online Academy</button><button id="leaderboard">Local leaderboard</button><button id="transferButton">Transfer progress</button><button id="shareButton">Phone QR</button><button id="modeChange">Device layout</button><button id="help">How to play</button></div></nav></header>
 <main>
 <div id="demoBanner" class="demo-banner" hidden><span id="demoStatus" role="status"></span><button id="skipDemo">Skip demo</button></div>
 <section id="courseBar" class="course-bar" aria-label="Learning progress" hidden>
@@ -72,7 +72,7 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
 <dialog id="setup" class="course-dialog" aria-labelledby="setupTitle">
   <h2 id="setupTitle">Choose your device</h2>
   <div class="qr-layout"><div><p id="modeHint">Choose a console layout. A short demo will show how to scan and file a report.</p>
-  <div class="dialog-actions"><button id="setupImport">Import progress</button><button id="setupBoard">Saved learners</button></div><div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
+  <div class="dialog-actions"><a class="academy-link primary" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/">Sign in · auto-resume</a><a class="academy-link" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/?leaderboard=1">Global leaderboard</a></div><div class="dialog-actions"><button id="setupImport">Import progress</button><button id="setupBoard">Saved learners</button></div><div class="dialog-actions"><button class="mode-choice primary" id="pickMobile">Mobile <small>Single-column console</small></button><button class="mode-choice" id="pickLaptop">Laptop <small>Side-by-side console</small></button></div></div>
   <figure style="margin:0;text-align:center"><canvas class="qr-picture" id="setupQr" role="img" aria-label="QR code for the mobile game"></canvas><figcaption class="sub">Scan to play on a phone</figcaption></figure></div>
 </dialog>
 <dialog id="share" class="course-dialog" aria-labelledby="shareTitle">
@@ -110,7 +110,12 @@ header{border-bottom:1px solid #384238;background:#181e19;color:#eaece0}nav,main
   <p id="transferStatus" class="transfer-status" role="status"></p>
   <form method="dialog" class="dialog-actions"><button>Close</button></form>
 </dialog>
-<script>
+<dialog id="academyHandoff" class="course-dialog" aria-labelledby="academyHandoffTitle">
+<h2 id="academyHandoffTitle">Grid Dispatch Academy</h2>
+<p>Sign in on both devices to resume automatically and join the global leaderboard. If you already have an Academy save, it takes priority over this browser's local profile.</p>
+<div class="dialog-actions"><a class="academy-link primary" id="academyContinue" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/">Open Academy</a><a class="academy-link" id="academyMove" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/" hidden referrerpolicy="no-referrer">Bring my local progress</a><a class="academy-link" href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/?leaderboard=1">Global leaderboard</a></div>
+<form method="dialog" class="dialog-actions"><button>Back to local game</button></form>
+</dialog><script>
 "use strict";
 const $ = id => document.getElementById(id);
 const devices = [
@@ -885,6 +890,19 @@ if(learner.name){
   restoreRun();
 }
 </script>
-</body>
+<script>
+$("academyOpen").onclick=()=>{
+  const move=$("academyMove");
+  move.hidden=!learner.name;
+  if(learner.name){
+    window.checkpointCourse();
+    window.checkpointQuiz();
+    const local=cleanProfile(learner);
+    if(local)move.href="https://grid-dispatch-academy.stableflea2048.chatgpt.site/#move="+encodeURIComponent(JSON.stringify(local));
+    else move.hidden=true;
+  }
+  $("academyHandoff").showModal();
+};
+</script></body>
 </html>
 
